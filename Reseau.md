@@ -105,7 +105,7 @@ Réinitialiser la carte reseau.
 
 Mise à jour :  
 `dnf  update`  
-## 1.3 Pare-feu  
+## 1.3 Pare-feu.  
   Reprendre les règles du Parefeu de TemplateVM.  
   voir [Configuration du pare-feu](/TemplateVM/wiki/pare-feu)  
   Ajouter les règles.  
