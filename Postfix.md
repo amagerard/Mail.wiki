@@ -7,7 +7,7 @@
 # 2. Installation postfix avec des comptes locaux.  
 ## 2.1 Première partie  
 Postfix est le serveur smtp.  
-Il permet d'envoyer des messages.  
+Il permet d'envoyer des mails.  
 Les ports smtp  sont:  
 25 (pas de chiffrement), 587 (TLS), 465 (SSL).  
 La procédure reprend l'installation d'un serveur de messagerie de Xiao Guoan.  
