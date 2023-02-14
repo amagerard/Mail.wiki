@@ -5,7 +5,7 @@
 |[7- RelaySmtp](./RelaySmtp)|[8- Depannage](./depannage)| [9- Selinux](./selinux)|[10- GnomeShell](./GnomeShell)|[11-Sauvegarde](./sauvegarde)|  
 # 6. Dovecot-MariaDB  
   
-## 6.1 Troisième partie (3/3)  
+## 6.1 Troisième partie (3/3).  
   
 Configurer Dovecot  pour utiliser la base de données MySQL / MARIADB.  
   
