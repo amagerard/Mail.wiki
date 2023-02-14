@@ -15,7 +15,7 @@ J'ai besoin de :
 /etc/ssl/certs/hermes.crt (à créer).  
 /etc/ssl/certs/CA.crt  (existe déjà).  
 /etc/ssl/private/hermes.key (à créer).  
-Suivre la procédure [Certificats](/TemplateVM/wiki/Certificats)  
+Suivre la procédure [Certificats](../../TemplateVM/wiki/Certificats)  
 Chapitre 6.3.1  
   
 ## 3.3 Configuration postfix pour SSL.  
