@@ -33,8 +33,8 @@ Le status de selinux est 'permissive'.
 ```  
 @reboot root setenforce 0  
 ```  
-Important: ne pas créer de compte mail de "production" avec selinux avec le statut "permissive".  
-Ce sera uniquement des comptes mail de test que nous suprimerons avant d'activer selinux en enforcing.  
+Important: ne pas créer de compte mail de "production" avec selinux  statut "permissive".  
+Ce sera uniquement des comptes mail de test que nous supprimerons avant d'activer selinux en enforcing.  
   
   
 Les 2 subnets `192.168.90.0/24` et `192.168.60.0/24`  
