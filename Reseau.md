@@ -20,7 +20,6 @@ Nom du serveur dns : dns1.ol26modk.com
 Domaine : ol26modk.com  
 IP du serveur de messagerie  : 192.168.60.41  
 Nom du serveur de messagerie: hermes.ol26modk.com  
-Alias :  
 smtp.ol26modk.com| CNAME|hermes.ol26modk.com|  
 |:---|:---|:---|  
 |imap.ol26modk.com|CNAME| hermes.ol26modk.com|  
