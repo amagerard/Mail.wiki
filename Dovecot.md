@@ -201,7 +201,7 @@ Redemarrage de postfix et dovecot.
   
 ## 3.5.4  Test de la messagerie avec thunderbird.  
 Ce test necessite l'installation de gnome-shell.  
-voir [Gnome-shell](/TemplateVM/wiki/Gnome-shell)  
+voir [Gnome-shell](../../TemplateVM/wiki/Gnome-shell)  
 Créer 2 comptes locaux sur le serveur.  
 Nom: `<Username>`  
 Adresse mail : `username@ol26modk.com`  
