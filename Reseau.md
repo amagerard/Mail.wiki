@@ -15,7 +15,7 @@ Voir [installation TemplateVM](../../TemplateVM/wiki/installation).
 Vous avez besoin d'un serveur DNS.  
 Voir [Installation-DNS](/PowerDNS/wiki/reseau).  
 Le tuto est sur la base de cet exemple.  
-serveur DNS : 192.168.90.41  
+Serveur DNS : 192.168.90.41  
 Nom du serveur dns : dns1.ol26modk.com  
 Domaine : ol26modk.com  
 IP du serveur de messagerie  : 192.168.60.41  
