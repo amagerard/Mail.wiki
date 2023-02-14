@@ -31,12 +31,6 @@ inet_protocols = ipv4
 ```  
 `systemctl enable --now postfix`  
   
-test de messagerie  
-echo "test mail" |mail -s  "COUCOU ME VOILOU"  `<username>`  
-mail --> vous avez un mail  
-ls -l /var/mail -> vous devez voir voir dossier `<username>`  
-more `/var/mail/<username>`  
-  
   
 ## 2.3 Configuration de postfix.  
 Dossier ou sont les mails.  
@@ -56,7 +50,7 @@ mydestination = ol26modk.com,$myhostname, localhost.$mydomain, localhost
 ```  
 `systemctl restart postfix`  
   
-## 2.4 Test de messagerie  
+## 2.4 Test de messagerie.  
 echo "test mail" |mail -s  "COUCOU ME REVOILOU"  <username>@ol26.modk.com  
 mail --> vous avez un mail.  
 ls -l /var/mail -> vous devez voir voir dossier `<username>`.  
