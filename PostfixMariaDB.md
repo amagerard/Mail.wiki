@@ -4,7 +4,7 @@
 |:---|:---|:---|:---|:---|:---|  
 |[7- RelaySmtp](./RelaySmtp)|[8- Depannage](./depannage)| [9- Selinux](./selinux)|[10- GnomeShell](./GnomeShell)|[11-Sauvegarde](./sauvegarde)|  
 # 5. Postfix-MariaDB.  
-## 5.1 Troisième Partie (2/3).  
+## 5.1 Troisième partie (2/3).  
 Configurer Postfix pour utiliser la base de données MySQL / MARIADB  
 ## 5.2 Installation.  
 `dnf install -y postfix-mysql`  
