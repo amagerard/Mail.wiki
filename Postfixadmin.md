@@ -6,7 +6,7 @@
   
   
 # 4. Postfixadmin  
-## 4.1 Troisième Partie (1/3).  
+## 4.1 Troisième partie (1/3).  
 Postfixadmin permet de créer des comptes virtuels indépendamment des comptes locaux.  
 Ces comptes virtuels sont crées à partir d'une base mysql (MariaDB).  
   
