@@ -9,7 +9,7 @@
   
   
 # 1. Reseau  
-## 1.2 Prérequis.  
+## 1.1 Prérequis.  
 Le serveur de messagerie est un clone du TemplateVM.  
 Voir [installation TemplateVM](../../TemplateVM/wiki/installation).  
 Vous avez besoin d'un serveur DNS.  
@@ -45,7 +45,7 @@ Désinstaller rmstp (si installé).
 `dnf remove msmtp`  
   
   
-## 1.3 Configuration reseau  
+## 1.2 Configuration reseau  
 Ip : 192.168.60.41/24  
 Gateway: 192.168.60.254  
 Domaine: ol26modk.com  
@@ -102,7 +102,7 @@ Réinitialiser la carte reseau.
 Ne pas oublier de modifier l’adresse mac de la carte réseau.  
 Mise à jour :  
 `dnf  update`  
-## 1.4 Pare-feu  
+## 1.3 Pare-feu  
   Reprendre les règles du Parefeu de TemplateVM.  
   voir [Configuration du pare-feu](/TemplateVM/wiki/pare-feu)  
   Ajouter les règles.  
