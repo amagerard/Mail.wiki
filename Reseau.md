@@ -53,8 +53,10 @@ Nom serveur: hermes.ol26modk.com
   
   
 `vi /etc/hostname`  
+```
 hermes  
-Au prompt vous aurez : <username>@hermes  
+```
+Au prompt vous aurez : `<username>@hermes`    
   
 Ce fichier est consulté avant l ‘accès à l ‘internet.  
 `vi /etc/hosts`  
