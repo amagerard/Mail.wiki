@@ -7,7 +7,7 @@
   
 ## 3.1 Deuxième partie.  
 Dovecot est le server IMAP.  
-Il permet de recevoir les messages.  
+Il permet de recevoir les mails.  
 Les ports utilisés sont: 143(TLS) , 993 (SSL).  
   
 ## 3.2  Créer les certificats.  
