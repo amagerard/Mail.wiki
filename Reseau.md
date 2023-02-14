@@ -58,7 +58,7 @@ hermes
 ```
 Au prompt vous aurez : `<username>@hermes`    
   
-Ce fichier est consulté avant l ‘accès à l ‘internet.  
+Ce fichier est consulté avant l ‘accès à internet.  
 `vi /etc/hosts`  
 ```vim  
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
