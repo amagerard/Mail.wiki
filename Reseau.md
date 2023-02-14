@@ -25,6 +25,7 @@ smtp.ol26modk.com| CNAME|hermes.ol26modk.com|
 |imap.ol26modk.com|CNAME| hermes.ol26modk.com|  
 |mail.ol26modk.com|CNAME|hermes.ol26modk.com|  
 |ol26modk.com     |MX|hermes.ol26modk.com|  
+
 Un compte de messagerie externe pour le relay.  
   
 Le status de selinux est 'permissive'.  
