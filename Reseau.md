@@ -45,7 +45,7 @@ Désinstaller rmstp (si installé).
 `dnf remove msmtp`  
   
   
-## 1.2 Configuration reseau  
+## 1.2 Configuration réseau  
 Ip : 192.168.60.41/24  
 Gateway: 192.168.60.254  
 Domaine: ol26modk.com  
