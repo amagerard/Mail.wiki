@@ -1,4 +1,4 @@
-[Almalinux](/TemplateVM/wiki/home)  
+[Almalinux](../../TemplateVM/wiki/home)  
 ### Almalinux/Mail  
 |[1- Reseau](./reseau)|[2- Postfix](./postfix)|3- Dovecot|[4- Postfixadmin](./postfixadmin)|[5- PostfixMariaDB](./PostfixMariaDB)|[6- DovecotMariaDB](./DovecotMariaDB)  
 |:---|:---|:---|:---|:---|:---|  
