@@ -148,7 +148,7 @@ auth_username_format = %n
 #auth_mechanisms = plain  
 auth_mechanisms = plain login  
 ```  
-SASL Authentication Between Postfix and Dovecot.  
+SASL Authentication entre  Postfix and Dovecot.  
 `vi /etc/dovecot/conf.d/10-master.conf`  
 ```vim  
 # Postfix smtp-auth  
