@@ -8,7 +8,7 @@
   
   
   
-# 1. Reseau  
+# 1. Reseau.  
 ## 1.1 Prérequis.  
 Le serveur de messagerie est un clone du TemplateVM.  
 Voir [installation TemplateVM](../../TemplateVM/wiki/installation).  
@@ -45,7 +45,7 @@ Désinstaller rmstp (si installé).
 `dnf remove msmtp`  
   
   
-## 1.2 Configuration réseau  
+## 1.2 Configuration réseau.  
 Ip : 192.168.60.41/24  
 Gateway: 192.168.60.254  
 Domaine: ol26modk.com  
