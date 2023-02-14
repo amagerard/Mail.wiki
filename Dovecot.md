@@ -195,12 +195,12 @@ Générer le paramètre diffie-hellman.
 `openssl dhparam -out /etc/dovecot/dh.pem 4096`  
 La génération de ce fichier prend plus de 15 minutes.  
   
-Redemarrage de postfix et dovecot.  
+Redémarrage de postfix et dovecot.  
 `systemctl restart postfix`  
 `systemctl restart dovecot`  
   
 ## 3.5.4  Test de la messagerie avec thunderbird.  
-Ce test necessite l'installation de gnome-shell.  
+Ce test nécessite l'installation de gnome-shell.  
 voir [Gnome-shell](../../TemplateVM/wiki/Gnome-shell)  
 Créer 2 comptes locaux sur le serveur.  
 Nom: `<Username>`  
