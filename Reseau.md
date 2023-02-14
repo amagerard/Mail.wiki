@@ -1,4 +1,4 @@
-[Almalinux](/TemplateVM/wiki/home)  
+[Almalinux](../../TemplateVM/wiki/home)  
 ### Almalinux/Mail  
 |1- Reseau|[2- Postfix](./postfix)|[3- Dovecot](./dovecot)|[4- Postfixadmin](./postfixadmin)|[5- PostfixMariaDB](./PostfixMariaDB)|[6- DovecotMariaDB](./DovecotMariaDB)  
 |:---|:---|:---|:---|:---|:---|  
@@ -11,7 +11,7 @@
 # 1. Reseau  
 ## 1.2 Prérequis.  
 Le serveur de messagerie est un clone du TemplateVM.  
-Voir [installation TemplateVM](/TemplateVM/wiki/installation).  
+Voir [installation TemplateVM](../../TemplateVM/wiki/installation).  
 Vous avez besoin d'un serveur DNS.  
 Voir [Installation-DNS](/PowerDNS/wiki/reseau).  
 Le tuto est sur la base de cet exemple.  
