@@ -16,14 +16,14 @@ Xiao Guoan donne  des informations plus détaillées.
 Il est IMPORTANT de suivre l'ordre d'installation.  
 - Première partie: envoyer des messages à destination de comptes locaux.  
 SSL non activé.  
-- Deuxième partie: envoyer et recevoir des messages à partir d'un comptes locaux.  
+- Deuxième partie: envoyer et recevoir des messages à partir de comptes locaux.  
 SSl activé.  
 - Troisième partie: envoyer et recevoir des messages à partir de MariaDB. Les comptes locaux  
 sont désactivés. SSL est activé.  
   
 ## 2.2 Postfix.  
 `dnf install postfix  s-nail`  
-J'ai désactivé l ' Ipv6  
+J'ai désactivé l'Ipv6.  
 `vi /etc/postfix/main.cf`  
 ```vim  
 # Enable IPv4, and IPv6 if supported  
