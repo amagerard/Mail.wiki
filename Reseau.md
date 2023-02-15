@@ -12,7 +12,7 @@
 ## 1.1 Prérequis.  
 Le serveur de messagerie est un clone du TemplateVM.  
 Voir [installation TemplateVM](../../TemplateVM/wiki/installation).  
-Vous avez besoin d'un serveur DNS.  
+Vous avez besoin d'un serveur dns.  
 Voir [Installation-DNS](/PowerDNS/wiki/reseau).  
 Cette procédure est sur la base de cet exemple.  
 Serveur dns : 192.168.90.41  
