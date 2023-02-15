@@ -141,8 +141,6 @@ smtputf8_enable = no
 ```  
 `vi /etc/dovecot/conf.d/10-auth.conf`  
 ```  
-#disable_plaintext_auth = yes  
-disable_plaintext_auth = yes  
 #auth_username_format = %Lu  
 auth_username_format = %n  
 #auth_mechanisms = plain  
