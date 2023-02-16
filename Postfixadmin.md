@@ -117,7 +117,7 @@ Reconfiguration personalisée de httpd.
 `vi /etc/httpd/conf/httpd.conf`  
 ```vim  
 #Ajouter après "Listen 80" la ligne.  
-listen 443  
+Listen 443  
 # Ajouter à la fin du fichier.  
 Include /etc/httpd/sites-enable  
 ```  
