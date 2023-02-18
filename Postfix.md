@@ -17,7 +17,7 @@ Il est IMPORTANT de suivre l'ordre d'installation.
 - Première partie: envoyer des messages à destination de comptes locaux.  
 SSL non activé.  
 - Deuxième partie: envoyer et recevoir des messages à partir de comptes locaux.  
-SSl activé.  
+SSL activé.  
 - Troisième partie: envoyer et recevoir des messages à partir de MariaDB. Les comptes locaux  
 sont désactivés. SSL est activé.  
   
