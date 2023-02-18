@@ -54,13 +54,13 @@ Recommencer  l'opération suppression du compte et création du compte mail jusq
   
 Vérifier les services.  
 ```  
-systemctl enable --now mariadb 
+systemctl enable --now mariadb   
 systemctl status mariadb  
 systemctl enable --now httpd  
 systemctl status httpd  
-systemctl enable --now postfix
+systemctl enable --now postfix  
 systemctl status  postfix  
-systemctl enable --now dovecot
+systemctl enable --now dovecot  
 systemctl status dovecot  
 ```  
 Pour terminer, redemarrer votre serveur.  
