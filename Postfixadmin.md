@@ -11,7 +11,7 @@ Postfixadmin permet de créer des comptes virtuels indépendamment des comptes l
 Ces comptes virtuels sont créés à partir d'une base mysql (MariaDB).  
   
 ## 4.2 MariaDB  
-Mise à jour mariadbs.  
+Mise à jour mariadb.  
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
 `dnf update`  
 `dnf install MariaDB-server`  
