@@ -63,5 +63,5 @@ systemctl status  postfix
 systemctl enable --now dovecot  
 systemctl status dovecot  
 ```  
-Pour terminer, redemarrer votre serveur.  
+Pour terminer, redémarrer votre serveur.  
 `reboot` ou `init 6`  
