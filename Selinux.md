@@ -54,9 +54,13 @@ Recommencer  l'opération suppression du compte et création du compte mail jusq
   
 Vérifier les services.  
 ```  
+systemctl enable --now mariadb 
 systemctl status mariadb  
+systemctl enable --now httpd  
 systemctl status httpd  
-systemctl status pdns  
+systemctl enable --now pdns
+systemctl status  pdns  
+systemctl enable --now pdns-recursor
 systemctl status pdns-recursor  
 ```  
 Pour terminer, redemarrer votre serveur.  
