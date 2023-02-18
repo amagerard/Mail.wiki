@@ -6,8 +6,8 @@
 # 10. Gnome-Shell  
 voir  [TemplateVM/Gnome-shell](../../TemplateVM/wiki/Gnome-shell)  
   
-Désinstallation de gnomeshell  
+Désinstallation de gnomeshell.  
 `dnf groupremove  "Server with GUI"`  
-Reinstaller:  
+Reinstaller. 
 `dnf install setroubleshoot wget`  
   
