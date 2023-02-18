@@ -27,7 +27,7 @@ auth_debug = yes
 auth_debug_passwords = yes  
 ```  
 `vi /etc/dovecot/dovecot-sql.conf.ext`  
-```vim  
+```  
 driver = mysql  
 connect = host=localhost dbname=postfixadmin user=postfixadmin password=D51mbt49!  
 #  
