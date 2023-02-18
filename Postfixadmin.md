@@ -8,17 +8,17 @@
 # 4. Postfixadmin  
 ## 4.1 Troisième partie (1/3).  
 Postfixadmin permet de créer des comptes virtuels indépendamment des comptes locaux.  
-Ces comptes virtuels sont crées à partir d'une base mysql (MariaDB).  
+Ces comptes virtuels sont créés à partir d'une base mysql (MariaDB).  
   
 ## 4.2 MariaDB  
-Mise à jour mariadb en ajout dans les dépôts.  
+Mise à jour mariadbs.  
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
 `dnf update`  
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
 `systemctl status  mariadb`  
 Sécuriser  mariadb.  
-Pour exemple, le password de root est X2m56AB50!.  
+Exemple, le password de root est X2m56AB50!.  
 `mariadb-secure-installation`  
 ```vim  
 Enter current password for root (enter for none):  
@@ -44,10 +44,10 @@ Cleaning up...
 All done!  
 ```  
 ## 4.3 Php.  
-Installation php à partir du depot de remi.  
+Installation php à partir du dépot de remi.  
 `dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.1.rpm`  
 Choisir la version php 8.  
-Le flux  du module PHP réinitialisés.  
+Le flux  du module PHP réinitialisé.  
 `dnf module reset php`  
 Activer le flux du module PHP: REMI-8.0.  
 `dnf module enable php:remi-8.0`  
@@ -102,14 +102,14 @@ Vous avez besoin de créer un certificat auto-signé RSA.
 /etc/ssl/private/hermes.key  
 /etc/ssl/certs/CA.crt  
 ```  
-Voir [Certificats auto-signés ](/TemplateVM/wiki/Certificats)  
+Voir [Certificats auto-signés ](../../TemplateVM/wiki/Certificats)  
   
 #### 4.4.4.3 Configuration.  
   
-Reconfiguration personalisée de httpd.  
+Reconfiguration personalisée d'apache.  
   - Dossier de configuration des sites.  
 `mkdir /etc/httpd/sites-available`  
-- Dossier des sites pris en compte par httpd.  
+- Dossier des sites pris en compte par apache.  
 `mkdir /etc/httpd/sites-enable`  
 - Déplacement du fichier par defaut ssl.conf.  
 `mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
@@ -182,7 +182,7 @@ Include /etc/httpd/sites-enable
          ## Fin de la définition du vhost      
 </VirtualHost>  
 ```  
-Création du lien du fichier poweradmin.conf dans le dossier sites-enable.  
+Créer le  lien du fichier poweradmin.conf dans le dossier sites-enable.  
 `ln -s /etc/httpd/sites-available/postfixadmin.conf /etc/httpd/sites-enable/postfixadmin.conf`  
   
 `systemctl enable --now httpd`  
