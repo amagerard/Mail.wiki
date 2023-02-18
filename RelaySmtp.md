@@ -4,6 +4,7 @@
 |:---|:---|:---|:---|:---|:---|  
 |7- RelaySmtp|[8- Depannage](./depannage)| [9- Selinux](./selinux)|[10- GnomeShell](./GnomeShell)|[11-Sauvegarde](./sauvegarde)|  
 # 7. Relay-smtp.  
+Mon serveur de messagerie n'est pas connu de l 'internet.
 C'est pour envoyer des mails vers l 'extérieur.  
 ## 7.1 Pré-requis :  
 - Provider qui n’impose pas  la double identification.  
