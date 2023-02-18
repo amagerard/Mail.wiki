@@ -56,7 +56,7 @@ Activer le flux du module PHP: REMI-8.0.
   
 ## 4.4 Postfixadmin.  
 ### 4.4.1 Installation.  
-Télécharger  PostfixAdmin  car il n’est pas dans la distribution Almalinux.  
+Télécharger  Postfixadmin  car il n’est pas dans la distribution Almalinux.  
 `https://github.com/postfixadmin/postfixadmin/`  
 Prendre la version la plus récente.  
 `https://github.com/postfixadmin/postfixadmin/archive/refs/tags/postfixadmin-3.3.13.tar.gz`  
