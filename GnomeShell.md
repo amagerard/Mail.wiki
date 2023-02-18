@@ -8,6 +8,6 @@ voir  [TemplateVM/Gnome-shell](../../TemplateVM/wiki/Gnome-shell)
   
 Désinstallation de gnomeshell.  
 `dnf groupremove  "Server with GUI"`  
-Reinstaller.   
+Réinstaller.   
 `dnf install setroubleshoot wget`  
   
