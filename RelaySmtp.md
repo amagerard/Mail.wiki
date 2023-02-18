@@ -37,12 +37,12 @@ smtp_sasl_password_maps = hash:/etc/postfix/smarthost_passwd
 `vi /etc/postfix/smarthost_passwd`  
 ```  
  [smpt.provider.com]:587   login@domain-provider:<password>  
- # exemple : [smtp.google.com]:587   jean.benoit@google.com:67jkipkBHJnFTT  
+ # exemple : [smtp.googl.com]:587   jean.benoit@googl.com:67jkipkBHJnFTT  
 ```  
 `vi /etc/postfix/generic_host`  
 ```  
 @<votre domaine>   <votre-adresse-mail-provider>@<domaine-provider>  
-# exemple: @ol26modk.com    jean.benoit@google.com  
+# exemple: @ol26modk.com    jean.benoit@googl.com  
 ```  
 Créer un fichier generic_host.db  
 `postmap generic_host`  
