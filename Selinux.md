@@ -27,7 +27,7 @@ Arrêt des services au demarrage.
 Vérifier que setroubleshoot est bien present.  
 `rpm -qa| grep setroubleshoot`  
 Si pas présent, il faudra l'installer.  
-  
+`dnf install setroubleshoot`  
 Redémarrer la machine.  
 `reboot` ou `init 6`  
   
