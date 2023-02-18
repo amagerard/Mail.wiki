@@ -15,9 +15,9 @@ Source : https://www.linuxbabe.com/mail-server/postfixadmin-ubuntu
 Xiao Guoan donne  des informations plus détaillées.  
 Il est IMPORTANT de suivre l'ordre d'installation.  
 - Première partie: envoyer des messages à destination de comptes locaux.  
-SSL non activé.  
+SSL est non activé.  
 - Deuxième partie: envoyer et recevoir des messages à partir de comptes locaux.  
-SSL activé.  
+SSL est activé.  
 - Troisième partie: envoyer et recevoir des messages à partir de MariaDB. Les comptes locaux  
 sont désactivés. SSL est activé.  
   
