@@ -23,7 +23,7 @@ virtual_alias_maps =
        
 virtual_transport = lmtp:unix:private/dovecot-lmtp  
 ```  
-Créer le répertoire SQL.  
+Créer le répertoire "sql".  
 `mkdir /etc/postfix/sql/`  
 Créer les fichiers suivants.  
 `vi /etc/postfix/sql/mysql_virtual_domains_maps.cf`  
