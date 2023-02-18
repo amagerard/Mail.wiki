@@ -58,10 +58,10 @@ systemctl enable --now mariadb
 systemctl status mariadb  
 systemctl enable --now httpd  
 systemctl status httpd  
-systemctl enable --now pdns
-systemctl status  pdns  
-systemctl enable --now pdns-recursor
-systemctl status pdns-recursor  
+systemctl enable --now postfix
+systemctl status  postfix  
+systemctl enable --now dovecot
+systemctl status dovecot  
 ```  
 Pour terminer, redemarrer votre serveur.  
 `reboot` ou `init 6`  
