@@ -27,7 +27,7 @@ Créer le répertoire "sql".
 `mkdir /etc/postfix/sql/`  
 Créer les fichiers suivants.  
 `vi /etc/postfix/sql/mysql_virtual_domains_maps.cf`  
-```vim  
+```  
 user = postfixadmin  
 password = D51mAB49!  
 hosts = localhost  
@@ -39,7 +39,7 @@ query = SELECT domain FROM domain WHERE domain='%s' AND active = '1'
 #expansion_limit = 100  
 ```  
 `vi /etc/postfix/sql/mysql_virtual_mailbox_maps.cf`  
-```vim  
+```  
 user = postfixadmin  
 password =  D51mAB49!  
 hosts = localhost  
@@ -48,7 +48,7 @@ query = SELECT maildir FROM mailbox WHERE username='%s' AND active = '1'
 #expansion_limit = 100  
 ```  
 `vi /etc/postfix/sql/mysql_virtual_alias_domain_mailbox_maps.cf`  
-```vim  
+```  
 user = postfixadmin  
 password = D51mAB49!  
 hosts = localhost  
@@ -56,7 +56,7 @@ dbname = postfixadmin
 query = SELECT maildir FROM mailbox,alias_domain WHERE alias_domain.alias_domain = '%d' and mailbox.username = CONCAT('%u', '@', alias_domain.target_domain) AND mailbox.active = 1 AND alias_domain.active='1'  
 ```  
 `vi /etc/postfix/sql/mysql_virtual_alias_maps.cf`  
-```vim  
+```  
 user = postfixadmin  
 password = D51mAB49!  
 hosts = localhost  
@@ -65,7 +65,7 @@ query = SELECT goto FROM alias WHERE address='%s' AND active = '1'
 #expansion_limit = 100  
 ```  
 `vi /etc/postfix/sql/mysql_virtual_alias_domain_maps.cf`  
-```vim  
+```  
 user = postfixadmin  
 password = D51mAB49!  
 hosts = localhost  
@@ -73,7 +73,7 @@ dbname = postfixadmin
 query = SELECT goto FROM alias,alias_domain WHERE alias_domain.alias_domain = '%d' and alias.address = CONCAT('%u', '@', alias_domain.target_domain) AND alias.active = 1 AND alias_domain.active='1'  
 ```  
 `vi /etc/postfix/sql/mysql_virtual_alias_domain_catchall_maps.cf`  
-```vim  
+```  
 # handles catch-all settings of target-domain  
 user = postfixadmin  
 password = D51mAB49!  
@@ -88,14 +88,14 @@ Autoriser en  lecture seulement pour root et postfix.
 Utilisation uniquement des comptes virtuels et pas locaux.  
 `vi /etc/postfix/main.cf`  
 Modifier la ligne mydestination.  
-```vim  
+```  
 # See also below, section "REJECTING MAIL FOR UNKNOWN LOCAL USERS".  
 #  
 mydestination =  $myhostname, localhost.$mydomain, localhost  
 ```  
 Et ajouter à la fin du fichier.  
 `vi /etc/postfix/main.cf`  
-```vim  
+```  
 virtual_mailbox_base = /var/vmail  
 virtual_minimum_uid = 2000  
 virtual_uid_maps = static:2000  
@@ -106,13 +106,13 @@ virtual_gid_maps = static:2000
 Par défaut les UID users et les GID group sont limités à 999.  
 `vi /etc/login.defs`  
 Modifier les lignes.  
-```vim  
+```  
 SYS_UID_MAX            2001  
 SYS_GID_MAX            2001  
 ```  
 `adduser vmail --system --uid 2000 --user-group --no-create-home`  
 `cat /etc/passwd| grep vmail`  
-```vim  
+```  
 vmail:x:2000:2000::/home/vmail:/bin/bash  
 ```  
 `mkdir /var/vmail/`  
