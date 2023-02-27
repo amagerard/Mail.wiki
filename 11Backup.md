@@ -14,4 +14,4 @@
 `mysql -u root -p postfixadmin < backup_postfixadmin.sql`  
   
 ## 11.3 Virtual accounts folder.  
-`cd /var/vmail/<domaine>`.  
+`cd /var/vmail/<domain>`.  
