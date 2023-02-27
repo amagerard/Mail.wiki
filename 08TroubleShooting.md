@@ -1,1 +1,59 @@
-test
+  
+  
+[Almalinux](../../TemplateVM/wiki/home)   
+### Almalinux/Mail   
+|[1- Network](./01Network)|[2- Postfix](./02Postfix)|[3- Dovecot](./03Dovecot)|[4- Postfixadmin](./04Postfixadmin)|[5- PostfixMariaDB](./05PostfixMariaDB)|[6- DovecotMariaDB](./06DovecotMariaDB)|  
+|:---|:---|:---|:---|:---|:---|  
+|[7- RelaySmtp](./07RelaySmtp)|8- Troubleshooting| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
+  
+# 8. Troubleshooting.  
+## 8.1 Service Postfix.  
+The postfix service status displays this message (code=exited, status=255/EXCEPTION).  
+`systemctl status postfix`  
+The solution to remove this message (code=exited, status=255/EXCEPTION).  
+`systemctl stop postfix`  
+`systemctl disable postfix`  
+`vi /usr/lib/systemd/system/postfix.service`  
+Add a line.  
+```  
+ExecStartPre=-/usr/bin/touch /var/spool/postfix/pid/master.pid  
+```  
+Before the line below.  
+```  
+ExecStartPre=-/usr/sbin/restorecon -R /var/spool/postfix/pid/master.pid  
+```  
+`systemctl enable --now postfix`  
+`systemctl status postfix`  
+`reboot` and recheck postfix status.  
+  
+## 8.2 Automatic restart.  
+If for some reason the dovecot or postfix services would be stopped.  
+  
+### 8.2.3 dovecot.  
+`mkdir -p /etc/systemd/system/dovecot.service.d/`  
+`vi /etc/systemd/system/dovecot.service.d/custom.conf`  
+```vim  
+#linuxbabe  Xiao Guoan  
+[Service]  
+Restart=always  
+RestartSec=5s  
+```  
+`systemctl daemon-reload`  
+test: `pkill dovecot`  
+wait 5 s.  
+`systemctl status dovecot`  
+  
+  
+### 8.2.4 Postfix.  
+`mkdir -p /etc/systemd/system/postfix.service.d/`  
+`vi /etc/systemd/system/postfix.service.d/custom.conf`  
+```vim  
+#linuxbabe  Xiao Guoan  
+[Service]  
+Restart=on-failure  
+RestartSec=5s  
+```  
+`systemctl daemon-reload`  
+test: `pkill master`  
+wait 5 s.  
+`systemctl status postfix`  
