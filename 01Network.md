@@ -33,7 +33,7 @@ Mail adress: `jean.benoit@googl.com`.
 Account: `jean.benoit@googl.com`.  
 Provider: `googl.com`.  
 SMTP Provider:`smtp.googl.com`.  
-The status of selinux is'permissive'.  
+The status of selinux is `permissive`.  
 `vi /etc/crontab`  
 ```  
 @reboot root setenforce 0  
