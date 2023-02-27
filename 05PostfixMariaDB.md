@@ -107,7 +107,7 @@ virtual_gid_maps = static:2000
 `systemctl restart postfix`
 ## 5.4 Create a vmail user without home.
 By default user UIDs and group GIDs are limited to 999.  
-`vi /etc/login.defs`
+`vi /etc/login.defs`  
 Modify the lines.
 ```
 SYS_UID_MAX            2001
