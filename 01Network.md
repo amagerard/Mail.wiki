@@ -16,7 +16,7 @@ The mail server is a TemplateVM clone.
 See [installation TemplateVM](../../TemplateVM/wiki/01Installation).  
 You need a dns server.  
 See [Installation-dns](../../PowerDNS/wiki/02Network).  
-This procedure is based on this examplee.  
+This procedure is based on this example.  
 DNS Server IP : `192.168.90.41`  
 DNS Server Name: `dns1.ol26modk.com`  
 Domain : `ol26modk.com`  
