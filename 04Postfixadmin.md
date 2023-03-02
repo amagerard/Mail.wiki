@@ -114,6 +114,11 @@ Apache custom reconfiguration.
 `mkdir /etc/httpd/sites-enable`  
 - Moved the default ssl.conf file.  
 `mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
+```  
+Be careful after update httpd.    
+Update httpd restore `/etc/httpd/conf.d/ssl.conf`.    
+rm /etc/httpd/conf.d/ssl.conf  
+```
 - Configure httpd.conf.  
 `vi /etc/httpd/conf/httpd.conf`  
 ```   
