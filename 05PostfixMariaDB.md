@@ -118,5 +118,5 @@ SYS_GID_MAX            2001
 ```
 vmail:x:2000:2000::/home/vmail:/bin/bash
 ```
-`mkdir /var/vmail/`
-`chown -R vmail:vmail /var/vmail/`
+`mkdir /var/vmail/`  
+`chown -R vmail:vmail /var/vmail/`  
