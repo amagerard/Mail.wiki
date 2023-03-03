@@ -88,9 +88,9 @@ Allow read-only for root and postfix.
 `chmod 0640 /etc/postfix/sql/*`  
 `setfacl -R -m u:postfix:rx /etc/postfix/sql/`  
 
-Use only virtual accounts and not local.
-`vi /etc/postfix/main.cf`
-Modify the line mydestination.
+Use only virtual accounts and not local.  
+`vi /etc/postfix/main.cf`  
+Modify the line mydestination.  
 ```
 # See also below, section "REJECTING MAIL FOR UNKNOWN LOCAL USERS".
 #
