@@ -84,9 +84,9 @@ hosts = localhost
 dbname = postfixadmin
 query = SELECT goto FROM alias,alias_domain WHERE alias_domain.alias_domain = '%d' and alias.address = CONCAT('@', alias_domain.target_domain) AND alias.active = 1 AND alias_domain.active='1'
 ```
-Allow read-only for root and postfix.
-`chmod 0640 /etc/postfix/sql/*`
-`setfacl -R -m u:postfix:rx /etc/postfix/sql/`
+Allow read-only for root and postfix.  
+`chmod 0640 /etc/postfix/sql/*`  
+`setfacl -R -m u:postfix:rx /etc/postfix/sql/`  
 
 Use only virtual accounts and not local.
 `vi /etc/postfix/main.cf`
