@@ -111,7 +111,7 @@ Apache custom reconfiguration.
   - Site configuration folder.  
 `mkdir /etc/httpd/sites-available`  
 - Folder of sites taken into account by apache.  
-`mkdir /etc/httpd/sites-enable`  
+`mkdir /etc/httpd/sites-enabled`  
 - Moved the default ssl.conf file.  
 `mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available`  
 ```  
@@ -125,7 +125,7 @@ rm /etc/httpd/conf.d/ssl.conf
 #Add after "Listen 80" the line.  
 Listen 443  
 # Add  at the end of file.  
- nclude /etc/httpd/sites-enable  
+ Include /etc/httpd/sites-enabled  
 ```  
 `vi /etc/httpd/sites-available/postfixadmin.conf`  
 ```  
@@ -188,8 +188,8 @@ Listen 443
                      ## End of the definition of VHOST  
 </VirtualHost>  
 ```  
-Create the link of the poweradmin.conf file in the sites-enable folder.  
-`ln -s /etc/httpd/sites-available/postfixadmin.conf /etc/httpd/sites-enable/postfixadmin.conf`  
+Create the link of the poweradmin.conf file in the sites-enabled folder.  
+`ln -s /etc/httpd/sites-available/postfixadmin.conf /etc/httpd/sites-enabled/postfixadmin.conf`  
   
 `systemctl enable --now httpd`  
   
