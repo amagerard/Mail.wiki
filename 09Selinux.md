@@ -22,7 +22,8 @@ cd `/var/vmail/ol26modk.com`
   
 Stop services on startup.  
 `systemctl disable httpd`  
-`systemctl disable mariadb`  
+`systemctl disable mariadb`
+`systemctl disable php-fpm`  
 `systemctl disable postfix`  
 `systemctl disable dovecot`  
   
@@ -61,6 +62,8 @@ systemctl enable --now mariadb
 systemctl status mariadb  
 systemctl enable --now httpd  
 systemctl status httpd  
+systemctl enable --now php-fpm
+systemctl status php-fpm
 systemctl enable --now postfix  
 systemctl status  postfix  
 systemctl enable --now dovecot  
