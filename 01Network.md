@@ -12,10 +12,15 @@
   
 # 1. Network.  
 ## 1.1 Prerequisites.  
-The mail server is a TemplateVM clone.  
-See [installation TemplateVM](../../TemplateVM/wiki/01Installation).  
-You need a dns server.  
-See [Installation-dns](../../PowerDNS/wiki/02Network).  
+The mail server is a TemplateVM clone. See [installation TemplateVM](../../TemplateVM/wiki/01Installation).  
+You need a dns server. See [Installation-dns](../../PowerDNS/wiki/02Network).  
+
+The 2 subnets were created by pfsense.  
+DNS:&nbsp;&nbsp;  `192.168.90.0/24`   
+SERVER:&nbsp;&nbsp;  `192.168.60.0/24`  
+If you are an apprentice, you can put the dns and mail servers in the same subnet.  
+
+
 This procedure is based on this example.  
 DNS Server IP : `192.168.90.41`  
 DNS Server Name: `dns1.ol26modk.com`  
@@ -40,12 +45,9 @@ The status of selinux is `permissive`.
 ```  
 Important: do not create a "production" email account with selinux "permissive" status.  
 It will only be test email accounts that we will delete before activating selinux in "enforcing".  
-  
-  
-The 2 subnets `192.168.90.0/24` and `192.168.60.0/24`  
-were created by pfsense.  
-If you are an apprentice, you can put the dns and mail servers in the same subnet.  
-  
+    
+
+    
 Uninstall rmstp (if installed).  
 `dnf remove msmtp`  
   
