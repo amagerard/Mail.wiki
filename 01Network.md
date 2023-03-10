@@ -54,7 +54,7 @@ Uninstall rmstp (if installed).
 `dnf remove msmtp`  
   
   
-## 1.2  Network Setup.  
+## 1.2  Network configuration.  
 Mail Server IP: `192.168.60.41`  
 Gateway: `192.168.60.254`  
 Domain: `ol26modk.com`  
