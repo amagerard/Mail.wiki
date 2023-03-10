@@ -14,7 +14,13 @@
 ## 1.1 Prerequisites.  
 The mail server is a TemplateVM clone. See [installation TemplateVM](../../TemplateVM/wiki/01Installation).  
 You need a dns server. See [Installation-dns](../../PowerDNS/wiki/02Network).  
-
+  
+The status of selinux is `permissive`.  
+`vi /etc/crontab`  
+```  
+@reboot root setenforce 0  
+```  
+  
 The 2 subnets were created by pfsense.  
 DNS:&nbsp;&nbsp;  `192.168.90.0/24`   
 SERVER:&nbsp;&nbsp;  `192.168.60.0/24`  
@@ -38,11 +44,7 @@ Mail adress: `jean.benoit@googl.com`.
 Account: `jean.benoit@googl.com`.  
 Provider: `googl.com`.  
 SMTP Provider:`smtp.googl.com`.  
-The status of selinux is `permissive`.  
-`vi /etc/crontab`  
-```  
-@reboot root setenforce 0  
-```  
+
 Important: do not create a "production" email account with selinux "permissive" status.  
 It will only be test email accounts that we will delete before activating selinux in "enforcing".  
     
