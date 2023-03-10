@@ -24,7 +24,7 @@ The status of selinux is `permissive`.
 The 2 subnets were created by pfsense.  
 DNS:&nbsp;&nbsp;  `192.168.90.0/24`   
 SERVER:&nbsp;&nbsp;  `192.168.60.0/24`  
-If you are an apprentice, you can put the dns and mail servers in the same subnet.  
+If you are an apprentice, you can put all the servers in the same subnet.   
 
 
 This procedure is based on this example.  
@@ -55,7 +55,7 @@ Uninstall rmstp (if installed).
   
   
 ## 1.2  Network configuration.  
-Mail Server IP: `192.168.60.41`  
+Mail server ip: `192.168.60.41`  
 Gateway: `192.168.60.254`  
 Domain: `ol26modk.com`  
 Nom serveur: `hermes.ol26modk.com`  
