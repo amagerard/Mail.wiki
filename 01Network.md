@@ -55,7 +55,7 @@ Uninstall rmstp (if installed).
   
   
 ## 1.2  Network Setup.  
-Ip : `192.168.60.41/24`  
+Mail Server IP: `192.168.60.41`  
 Gateway: `192.168.60.254`  
 Domain: `ol26modk.com`  
 Nom serveur: `hermes.ol26modk.com`  
