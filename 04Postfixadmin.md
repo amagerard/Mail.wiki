@@ -188,7 +188,7 @@ Listen 443
                      ## End of the definition of VHOST  
 </VirtualHost>  
 ```  
-Create the link of the poweradmin.conf file in the sites-enabled folder.  
+Create the link of the postfixadmin.conf file in the sites-enabled folder.  
 `ln -s /etc/httpd/sites-available/postfixadmin.conf /etc/httpd/sites-enabled/postfixadmin.conf`  
   
 `systemctl enable --now httpd`  
