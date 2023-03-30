@@ -7,10 +7,15 @@
 |[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| [9- Selinux](./09Selinux)|10- GnomeShell|[11- Backup](./11Backup)||  
   
 # 10. GnomeShell.  
-See  [TemplateVM/GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
+If you have set up the Gnome PowerShell graphics interface.  
+See  [TemplateVM-GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
   
-Uninstalling gnomeshell.  
+- Uninstalling GnomeShell.  
+Restart without the graphical interface.  
+`systemctl set-default multi-user.target`  
+`reboot`  
+  
 `dnf groupremove  "Server with GUI"`  
-Reinstall.   
+- Reinstall the missing packages.  
 `dnf install setroubleshoot wget`  
   
