@@ -18,7 +18,12 @@ I need:
 /etc/ssl/certs/hermes.crt (to be created).  
 /etc/ssl/certs/CA.crt (already exists).  
 /etc/ssl/private/hermes.key (to be created).  
-Follow the [Certificates](../../TemplateVM/wiki/06Certificates) procedure Chapter 6.3.1.  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create hermes.key and hermes.crt.  
+```  
+openssl genrsa  -out /etc/ssl/private/hermes.key 4096  
+openssl req -new  -days 365 -key /etc/ssl/private/hermes.key -out /etc/ssl/certs/hermes.csr  
+openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/hermes.crt -in /etc/ssl/certs/hermes.csr  
+```  
   
   
 ## 3.3 Postfix configuration for SSL.  
