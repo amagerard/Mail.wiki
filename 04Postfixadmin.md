@@ -98,6 +98,9 @@ $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12";
 #### 4.4.4.1 Installation apache(s).  
 `dnf install httpd`  
 `dnf install httpd mod_ssl`  
+  
+Add apache to group  dovecot 
+
 #### 4.4.4.2 Certificats.  
 Certificates are already created.  
 See [Dovecot - Create certificates](./03Dovecot) chapter 3.2   
