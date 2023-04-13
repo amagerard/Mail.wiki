@@ -69,7 +69,7 @@ Take the most recent version.
 `chown -R apache:apache /var/www/postfixadmin`  
 ### 4.4.2 Database.  
 Create the postfixadmin database and its administrator.  
-Example, the postfixadmin password is "D51mAB59!".   
+Example, the postfixadmin password is "D51mAB49!".   
 `mysql -u root -p`  
 ```  
 MariaDB [(none)]> create database postfixadmin;  
