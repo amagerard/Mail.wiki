@@ -8,9 +8,10 @@
   
 # 8. Troubleshooting.  
 ## 8.1 Service Postfix.  
-The postfix service status displays this message (code=exited, status=255/EXCEPTION).  
 `systemctl status postfix`  
-The solution to remove this message (code=exited, status=255/EXCEPTION).  
+The postfix service status displays this message.
+`restorecon[4541]: /usr/sbin/restorecon: lstat(/var/spool/postfix/pid/master.pid) failed: No such file or director`    
+The solution to remove this message.  
 `systemctl stop postfix`  
 `systemctl disable postfix`  
 `vi /usr/lib/systemd/system/postfix.service`  
