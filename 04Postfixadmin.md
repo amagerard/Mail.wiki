@@ -197,9 +197,9 @@ Create the link of the postfixadmin.conf file in the sites-enabled folder.
 `systemctl enable --now httpd`  
   
 ###  4.4.5 Url postfixadmin.  
-Rappel:  
-Serveur : `mail.ol26modk.com`  
- p serveur : `192.168.60.41`  
+Reminder:  
+Server name : `mail.ol26modk.com`  
+server IP : `192.168.60.41`  
   
 `https://mail.ol26modk.com/setup.php`  
 The prompt asks you to enter a password and add   
