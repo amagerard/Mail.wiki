@@ -73,7 +73,7 @@ Example, the postfixadmin password is "D51mAB59!".
 `mysql -u root -p`  
 ```  
 MariaDB [(none)]> create database postfixadmin;  
-MariaDB [(none)]> grant all privileges on postfixadmin.* to 'postfixadmin'@'localhost' identified by 'D51mAB59!';  
+MariaDB [(none)]> grant all privileges on postfixadmin.* to 'postfixadmin'@'localhost' identified by 'D51mAB49!';  
 MariaDB [(none)]> flush privileges;  
 MariaDB [(none)]>  exit  
 ```  
