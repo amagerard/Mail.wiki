@@ -155,3 +155,6 @@ To                         Action      From
 25/tcp (SMTP)              ALLOW OUT   Anywhere  
 67,68/udp (DHCP)           ALLOW OUT   Anywhere  
 ```  
+Restart mail server.  
+`reboot` or `init6`  
+
