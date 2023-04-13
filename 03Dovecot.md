@@ -41,7 +41,10 @@ smtp_tls_CAfile = /etc/ssl/certs/CA.crt
 ## 3.4 Enable Postfix submission service.  
 Mail clients will be able to submit emails to the Postfix SMTP server.  
 `vi /etc/postfix/master.cf`  
+You must add or modify the lines.  
 ```  
+#dnsblog   unix  -       -       n       -       0       dnsblog  
+#tlsproxy  unix  -       -       n       -       0       tlsproxy  
 submission inet n       -       n       -       -       smtpd  
   -o syslog_name=postfix/submission  
   -o smtpd_tls_security_level=encrypt  
@@ -52,6 +55,7 @@ submission inet n       -       n       -       -       smtpd
 #  -o smtpd_client_restrictions=$mua_client_restrictions  
 #  -o smtpd_helo_restrictions=$mua_helo_restrictions  
 #  -o smtpd_sender_restrictions=$mua_sender_restrictions  
+#  -o smtpd_recipient_restrictions=  
    -o smtpd_relay_restrictions=permit_sasl_authenticated,reject  
    -o smtpd_recipient_restrictions=permit_mynetworks,permit_sasl_authenticated,reject  
    -o smtpd_sasl_type=dovecot  
