@@ -53,7 +53,7 @@ mydestination = ol26modk.com, $myhostname, localhost.$mydomain, localhost
 `systemctl restart postfix`  
   
 ## 2.4 Email Test.  
-echo "test mail" |mail -s  "Hello me again"  `<username>`@ol26.modk.com  
+echo "test mail" |mail -s  "Hello me again"  `<username>`@ol26modk.com  
 mail --> you have an email.  
 ls -l /var/mail ->  you should see see folder `<username>`.  
 more `/var/mail/<username>`  
