@@ -48,7 +48,7 @@ inet_interfaces = all
 myhostname = mail.ol26modk.com  
 mydomain = ol26modk.com  
 myorigin = ol26modk.com  
-mydestination = ol26modk.com,$myhostname, localhost.$mydomain, localhost  
+mydestination = ol26modk.com, $myhostname, localhost.$mydomain, localhost  
 ```  
 `systemctl restart postfix`  
   
