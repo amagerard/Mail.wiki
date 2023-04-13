@@ -123,6 +123,7 @@ Add rules.
   ufw allow 'IMAP TLS'  
   ufw allow 'IMAP SSL'  
   ufw allow 'WWW Full'  
+  Maybe already done.
   ufw allow OUT 'SMTP TLS'  
   ufw allow OUT 'SMTP SSL'  
   ufw allow OUT 'IMAP TLS'  
