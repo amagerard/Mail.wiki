@@ -205,7 +205,7 @@ Serveur : `mail.ol26modk.com`
 The prompt asks you to enter a password and add   
 the result in `/var/www/postfixadmin/config.local.php`.  
 ```  
-CONF['setup_password'] = '$2y$10$cCSbuQYJPIBmEMblC.74buPSaQCoif1pEsryadbH3XArn7nEmD7La';  
+$CONF['setup_password'] = '$2y$10$cCSbuQYJPIBmEMblC.74buPSaQCoif1pEsryadbH3XArn7nEmD7La';  
 ```  
   
 `vi /var/www/postfixadmin/config.local.php`  
