@@ -217,5 +217,5 @@ $CONF['database_user'] = 'postfixadmin';
 $CONF['database_password'] = 'D51mAB49!';  
 $CONF['database_name'] = 'postfixadmin';  
 $CONF['encrypt'] = 'dovecot:BLF-CRYPT';  
-CONF['setup_password'] = '$2y$10$cCSbuQYJPIBmEMblC.74buPSaQCoif1pEsryadbH3XArn7nEmD7La';  
+$CONF['setup_password'] = '$2y$10$cCSbuQYJPIBmEMblC.74buPSaQCoif1pEsryadbH3XArn7nEmD7La';  
 ```  
