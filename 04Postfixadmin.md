@@ -99,7 +99,8 @@ $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12";
 `dnf install httpd`  
 `dnf install httpd mod_ssl`  
   
-Add apache to group  dovecot 
+Add apache to group  dovecot.  
+`gpasswd -a apache dovecot`  
 
 #### 4.4.4.2 Certificats.  
 Certificates are already created.  
@@ -109,7 +110,14 @@ See [Dovecot - Create certificates](./03Dovecot) chapter 3.2
 /etc/ssl/private/hermes.key  
 /etc/ssl/certs/CA.crt  
 ```  
-  
+Add permission apache.  
+```  
+chmod 400 /etc/pki/tls/private/*
+chmod 400 /etc/pki/tls/certs/*
+setfacl -R -m u:apache:r  /etc/pki/tls/private/hermes.key  
+setfacl -R -m u:apache:r  /etc/pki/tls/certs/hermes.crt  
+setfacl -R -m u:apache:r  /etc/pki/tls/certs/CA.crt 
+```   
 #### 4.4.4.3 Configure apache.  
   
 Apache custom reconfiguration.  
