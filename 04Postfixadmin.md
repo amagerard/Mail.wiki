@@ -207,7 +207,7 @@ Create the link of the postfixadmin.conf file in the sites-enabled folder.
   
 `systemctl enable --now httpd`  
 
-Selinux command.
+Selinux command.  
 `setsebool -P domain_kernel_load_modules 1`  
 `systemctl restart httpd`  
 
