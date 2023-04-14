@@ -45,6 +45,8 @@ Account: `jean.benoit@googl.com`.
 Provider: `googl.com`.  
 SMTP Provider:`smtp.googl.com`.  
 
+This tutorial from April 23, 2023 allows you to no longer delete accounts with the passage selinux in enforcing.  
+  
 Important: do not create a "production" email account with selinux "permissive" status.  
 It will only be test email accounts that we will delete before activating selinux in "enforcing".  
     
