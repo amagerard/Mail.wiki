@@ -28,7 +28,7 @@ smtp tls_CAfile = /etc/ssl/certs/CA.crt
 To be added at the end of your file.  
   
 ```  
-relayhost = [smpt.provider.com]:587  
+relayhost = [smtp.provider.com]:587  
 smtp_use_tls = yes  
 smtp_tls_security_level = may  
 smtp_sasl_auth_enable = yes  
@@ -40,7 +40,7 @@ smtp_sasl_password_maps = hash:/etc/postfix/smarthost_passwd
   
 `vi /etc/postfix/smarthost_passwd`  
 ```  
- [smpt.provider.com]:587   < your account from provider>:<password>  
+ [smtp.provider.com]:587   < your account from provider>:<password>  
  # example : [smtp.googl.com]:587   jean.benoit@googl.com:67jkipkBHJnFTT  
 ```  
 `vi /etc/postfix/generic_host`  
