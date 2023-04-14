@@ -9,6 +9,7 @@
 # 9. Selinux  
 Noticed.  
 Selinux is permissive but maybe following an update selinux remains enforcing.  
+In reality it is a false enforcing.  
 
 See [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux). Chapter 4.2.  
   
