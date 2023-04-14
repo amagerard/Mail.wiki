@@ -26,10 +26,10 @@ virtual_alias_maps =
   
 virtual_transport = lmtp:unix:private/dovecot-lmtp
 ```
-Create the “sql” directory.
-`mkdir /etc/postfix/sql/`
-Create the following files.
-`vi /etc/postfix/sql/mysql_virtual_domains_maps.cf`
+Create the “sql” directory.  
+`mkdir /etc/postfix/sql/`  
+Create the following files.  
+`vi /etc/postfix/sql/mysql_virtual_domains_maps.cf`  
 ```
 user = postfixadmin
 password = D51mAB49!
