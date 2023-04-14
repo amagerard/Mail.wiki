@@ -216,7 +216,7 @@ Selinux command.
 ###  4.4.5 Url postfixadmin.  
 Reminder:  
 Server name : `mail.ol26modk.com`  
-server IP : `192.168.60.41`  
+IP : `192.168.60.41`  
   
 `https://mail.ol26modk.com/setup.php`  
 The prompt asks you to enter a password and add   
