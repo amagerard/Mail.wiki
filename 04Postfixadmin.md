@@ -271,7 +271,7 @@ Allow this access for now by executing.
   
 Close web broswer and reopen it.  
 `https://mail.ol26modk.com`    
- Login:<your username>@ol26modk.com` and password :`Animals26`.  
+ Login:`<your username>@ol26modk.com` and password :`Animals26`.  
  
 
 
