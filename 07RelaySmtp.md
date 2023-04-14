@@ -49,9 +49,9 @@ smtp_sasl_password_maps = hash:/etc/postfix/smarthost_passwd
 # example: @ol26modk.com    jean.benoit@googl.com  
 ```  
 Create generic_host.db file.  
-`postmap generic_host`  
+`postmap /etc/postfix/generic_host`  
 Create smarthost_passwd.db file.  
-`postmap smarthost_passwd`  
+`postmap /etc/postfix/smarthost_passwd`  
   
 `chmod 650 /etc/postfix/smarthost_passwd.db`  
 `chmod 650 /etc/postfix/generic_host.db`  
