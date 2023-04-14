@@ -12,7 +12,7 @@ Configure Postfix to use MySQL/MARIADB database.
 ## 5.2 Installation.
 `dnf install -y postfix-mysql`
 ## 5.3 Configuration.
-`vi  /etc/postfix/main.cf`
+`vi  /etc/postfix/main.cf`  
 Put the following at the end of the file.
 ```
 virtual_mailbox_domains = proxy:mysql:/etc/postfix/sql/mysql_virtual_domains_maps.cf
