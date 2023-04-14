@@ -11,7 +11,7 @@
 ## 1.1 Prerequisites.  
 The mail server is a TemplateVM clone. See [installation TemplateVM](../../TemplateVM/wiki/01Installation).  
 You need a dns server. See [dns installation](../../PowerDNS/wiki/02Network).  
-This tutorial is with Gnome shell installed.  
+This tutorial is with Gnome shell already installed.  
   
 The status of selinux is `permissive`.  
 `vi /etc/crontab`  
