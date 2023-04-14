@@ -230,8 +230,7 @@ Allow this access for now by executing:
 `semodule -i my-phpfpm.pp`  
 Close web broswer and reopen it.  
 `https://mail.ol26modk.com/setup.php`  
-
-
+Example.Generate setup password: `641fqAB4d`   
 
 The prompt asks you to enter a password and add   
 the result in `/var/www/postfixadmin/config.local.php`.  
@@ -254,3 +253,25 @@ $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12";
 $CONF['setup_password'] = '$2y$10$cCSbuQYJPIBmEMblC.74buPSaQCoif1pEsryadbH3XArn7nEmD7La';  
 ?>  
 ```  
+Refresh web browser.  
+Example.Add SuperAdmin Account.  
+Setup password: `641fqAB4d` 
+Administrator: `<your username>@ol26modk.com`  
+Password:`Animals26`  
+close web browser et reopen it with `https://mail.ol26modk.com`  
+Login:<your username>@ol26modk.com` and password :`Animals26`  
+Selinux command for the first time.  
+Allow this access for now by executing:  
+`semanage fcontext -a -t httpd_sys_rw_content_t '/var/www/postfixadmin/templates_c'`  
+`restorecon -v '/var/www/postfixadmin/templates_c'`  
+`setsebool -P httpd_unified 1`  
+`ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm`  
+`semodule -i my-phpfpm.pp`  
+Close web broswer and reopen it.  
+`https://mail.ol26modk.com/  
+ Login:<your username>@ol26modk.com` and password :`Animals26` 
+
+
+
+
+
