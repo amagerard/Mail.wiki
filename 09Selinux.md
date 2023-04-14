@@ -56,6 +56,9 @@ View the log which will show selinux errors and offer you a solution.
 3-Create an email account with postfixadmin.  
 You will have an alert message from selinux with the proposal to do :  
 `setsebool -P domain_can_mmap_files 1`  
+`setsebool -P httpd_can_network_connect 1`  
+`setsebool -P httpd_can_sendmail 1`   
+`setsebool -P nis_enabled 1`  
 Repeat the operation "delete of the account and create of the mail account" until you no longer have any selinux alert messages.  
   
 After fixing all selinux alerts.  
