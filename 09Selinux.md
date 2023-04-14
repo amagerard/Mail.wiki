@@ -7,7 +7,7 @@
 |[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| 9- Selinux|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
 # 9. Selinux  
-Noticed.
+Noticed.  
 Selinux is permissive but maybe following an update selinux remains enforcing.  
 
 See [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux). Chapter 4.2.  
