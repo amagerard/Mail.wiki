@@ -254,7 +254,7 @@ $CONF['setup_password'] = '$2y$10$cCSbuQYJPIBmEMblC.74buPSaQCoif1pEsryadbH3XArn7
 ?>  
 ```  
 Refresh web browser.  
-Example.Add SuperAdmin Account.  
+Example. Add SuperAdmin Account.  
 Setup password: `641fqAB4d` 
 Administrator: `<your username>@ol26modk.com`  
 Password:`Animals26`  
