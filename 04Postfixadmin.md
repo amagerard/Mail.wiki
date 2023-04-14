@@ -259,7 +259,7 @@ Setup password: `641fqAB4d`.
 Administrator: `<your username>@ol26modk.com` and  Password:`Animals26`.   
   
 Close web browser et reopen it with `https://mail.ol26modk.com`.     
-Login:<your username>@ol26modk.com` and password :`Animals26`.  
+Login:`<your username>@ol26modk.com` and password :`Animals26`.  
   
 Selinux command for the first time.  
 Allow this access for now by executing.  
