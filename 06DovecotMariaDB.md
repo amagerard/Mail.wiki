@@ -32,7 +32,7 @@ auth_debug_passwords = yes
 `vi /etc/dovecot/dovecot-sql.conf.ext`  
 ```  
 driver = mysql  
-connect = host=localhost dbname=postfixadmin user=postfixadmin password=D51mbt49!  
+connect = host=localhost dbname=postfixadmin user=postfixadmin password=D51mAB49!  
 #  
 default_pass_scheme = BLF-CRYPT  
 #  
