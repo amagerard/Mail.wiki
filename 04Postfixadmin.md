@@ -206,6 +206,12 @@ Create the link of the postfixadmin.conf file in the sites-enabled folder.
 `ln -s /etc/httpd/sites-available/postfixadmin.conf /etc/httpd/sites-enabled/postfixadmin.conf`  
   
 `systemctl enable --now httpd`  
+
+Selinux command.
+`setsebool -P domain_kernel_load_modules 1`  
+`systemctl restart httpd`  
+
+
   
 ###  4.4.5 Url postfixadmin.  
 Reminder:  
