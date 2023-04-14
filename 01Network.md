@@ -7,13 +7,11 @@
 |[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
   
-  
-  
-  
 # 1. Network.  
 ## 1.1 Prerequisites.  
 The mail server is a TemplateVM clone. See [installation TemplateVM](../../TemplateVM/wiki/01Installation).  
 You need a dns server. See [dns installation](../../PowerDNS/wiki/02Network).  
+This tutorial is with Gnome shell installed.  
   
 The status of selinux is `permissive`.  
 `vi /etc/crontab`  
