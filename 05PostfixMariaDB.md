@@ -113,10 +113,10 @@ Modify the lines.
 SYS_UID_MAX            2001
 SYS_GID_MAX            2001
 ```
-`adduser vmail --system --uid 2000 --user-group --no-create-home`
+`adduser vmail --system --uid 2000 --user-group --no-create-home`  
 `cat /etc/passwd| grep vmail`
 ```
-vmail:x:2000:2000::/home/vmail:/bin/bash
+vmail:x:2000:2000::/home/vmail:/bin/bash  
 ```
 `mkdir /var/vmail/`  
 `chown -R vmail:vmail /var/vmail/`  
