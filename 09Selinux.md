@@ -14,6 +14,7 @@ See [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux). Chapter 4.2.
   
 ## 9.1 Selinux enforcing.  
 `vi /etc/crontab`  
+Put a "#" at the beginning of the line.  
 ```  
 #@reboot root setenforce 0  
 ```  
