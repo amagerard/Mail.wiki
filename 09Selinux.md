@@ -19,6 +19,9 @@ Put a "#" at the beginning of the line.
 ```  
 #@reboot root setenforce 0  
 ```  
+If you have the version of my tutorial from the date of April 14, 2023,  
+you do not need to delete the already existing accounts.  
+  
 Delete all test virtual accounts created by Postfixadmin.  
 Delete the folders for these accounts.  
 cd `/var/vmail/ol26modk.com`  
