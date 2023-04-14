@@ -217,8 +217,22 @@ Selinux command.
 Reminder:  
 Server name : `mail.ol26modk.com`  
 IP : `192.168.60.41`  
-  
+ 
+With a web browser.   
 `https://mail.ol26modk.com/setup.php`  
+Selinux command for the first time.  
+Allow this access for now by executing:  
+`ausearch -c 'doveadm' --raw | audit2allow -M my-doveadm`  
+`semodule -i my-doveadm.pp`  
+`ausearch -c 'doveconf' --raw | audit2allow -M my-doveconf`  
+`semodule -i my-doveconf.pp`  
+`ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm`  
+`semodule -i my-phpfpm.pp`  
+Close web broswer and reopen it.  
+`https://mail.ol26modk.com/setup.php`  
+
+
+
 The prompt asks you to enter a password and add   
 the result in `/var/www/postfixadmin/config.local.php`.  
 ```  
