@@ -61,5 +61,5 @@ wait 5 s.
 ### 8.2.5 Command list.  
 Purge all queues.  
 `postsuper -d ALL`  
-Queues list.
+Queues list.  
 ` postqueue -p`  
