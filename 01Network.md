@@ -12,8 +12,10 @@
 The mail server is a TemplateVM clone. See [installation TemplateVM](../../TemplateVM/wiki/01Installation).  
 You need a dns server. See [dns installation](../../PowerDNS/wiki/02Network).  
 This tutorial is with Gnome shell already installed.  
+``` 
 The last verification of this tutorial dates from April 15, 2023. 
 The installation was a success. 
+```  
 
   
 The status of selinux is `permissive`.  
