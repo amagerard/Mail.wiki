@@ -7,9 +7,12 @@
 |[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| 9- Selinux|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
 # 9. Selinux  
-Noticed.  
-Selinux is permissive but maybe following an update selinux remains enforcing.  
-In reality it is a false enforcing.  
+Noticed (2023/04/24).  
+Permissive (permissive) mode can be considered a mode of debugging.  
+The Selinux rules are questioned, access errors are recorded in the logs,  
+but access will not be blocked.  
+When Selinux is disabled (Disabled), access is not limited,  
+and nothing is saved in the logs. 
 
 See [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux). Chapter 4.2.  
   
