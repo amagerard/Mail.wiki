@@ -272,6 +272,7 @@ Administrator: `<your username>@ol26modk.com` and  Password:`Animals26`.
 Close web browser et reopen it with `https://mail.ol26modk.com`.     
 Login:`<your username>@ol26modk.com` and password :`Animals26`.  
   
+------------ selinux or not selinux ----------  
 Selinux command for the first time.  
 Allow this access for now by executing.  
 `semanage fcontext -a -t httpd_sys_rw_content_t '/var/www/postfixadmin/templates_c'`  
@@ -281,6 +282,8 @@ Allow this access for now by executing.
 `semodule -i my-phpfpm.pp`  
   
 Close web broswer and reopen it.  
+------------ selinux or not selinux ----------  
+  
 `https://mail.ol26modk.com`    
  Login:`<your username>@ol26modk.com` and password :`Animals26`.  
  
