@@ -222,7 +222,7 @@ With a web browser.
 `https://mail.ol26modk.com/setup.php`  
   
  -------- selinux or not selinux ----------------------  
-selinux warnings show in log with
+Selinux warnings show in log with
 the `journalctl -f` command.  
 These warnings are ignored because selinux = permissive.   
 To stop seeing these warnings.  
@@ -273,6 +273,13 @@ Close web browser et reopen it with `https://mail.ol26modk.com`.
 Login:`<your username>@ol26modk.com` and password :`Animals26`.  
   
 ------------ selinux or not selinux ----------  
+Selinux warnings show in log with
+the `journalctl -f` command.  
+These warnings are ignored because selinux = permissive.   
+To stop seeing these warnings.  
+`dnf remove setroubleshoot`  
+Don't forget to install setroubleshoot with selinux=enforcing. 
+  
 Selinux command for the first time.  
 Allow this access for now by executing.  
 `semanage fcontext -a -t httpd_sys_rw_content_t '/var/www/postfixadmin/templates_c'`  
