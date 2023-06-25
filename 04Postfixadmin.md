@@ -220,6 +220,7 @@ IP : `192.168.60.41`
  
 With a web browser.   
 `https://mail.ol26modk.com/setup.php`  
+  
  -------- selinux or not selinux ----------------------  
 selinux warnings show in log with
 the `journalctl -f` command.  
@@ -238,7 +239,7 @@ Allow this access for now by executing:
 `semodule -i my-phpfpm.pp`  
 Close web broswer and reopen it.  
  ------------ selinux or not selinux ----------    
-
+  
 `https://mail.ol26modk.com/setup.php`  
 Example.Generate setup password: `641fqAB4d`   
 
