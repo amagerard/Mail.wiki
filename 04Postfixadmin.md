@@ -220,6 +220,14 @@ IP : `192.168.60.41`
  
 With a web browser.   
 `https://mail.ol26modk.com/setup.php`  
+
+selinux warnings show in log with
+the `journalctl -f` command.
+These warnings are ignored because selinux = permissive. 
+To stop seeing these warnings. 
+`dnf remove setrobeshoot`  
+Don't forget to install setroublesoot with selinux=enforcing.   
+
 Selinux command for the first time.  
 Allow this access for now by executing:  
 `ausearch -c 'doveadm' --raw | audit2allow -M my-doveadm`  
