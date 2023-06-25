@@ -70,10 +70,10 @@ Take the most recent version.
 ### 4.4.2 Database.  
 Create the postfixadmin database and its administrator.  
 Example, the postfixadmin password is "D51mAB49!".   
-`mysql -u root -p`  
+`mariadb -u root -p`  
 ```  
 MariaDB [(none)]> create database postfixadmin;  
-MariaDB [(none)]> grant all privileges on postfixadmin.* to 'postfixadmin'@'localhost' identified by 'D51mAB49!';  
+MariaDB [(none)]> grant all privileges on postfixadmin.* to 'postfixadmin'@'localhost' identified by 'D51mAB49\!';  
 MariaDB [(none)]> flush privileges;  
 MariaDB [(none)]>  exit  
 ```  
