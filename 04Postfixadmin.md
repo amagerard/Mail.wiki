@@ -222,7 +222,7 @@ With a web browser.
 `https://mail.ol26modk.com/setup.php`  
 
 selinux warnings show in log with
-the `journalctl -f` command.
+the `journalctl -f` command.  
 These warnings are ignored because selinux = permissive. 
 To stop seeing these warnings. 
 `dnf remove setrobeshoot`  
