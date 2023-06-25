@@ -220,7 +220,7 @@ IP : `192.168.60.41`
  
 With a web browser.   
 `https://mail.ol26modk.com/setup.php`  
-
+ -------- selinux or not selinux ----------------------  
 selinux warnings show in log with
 the `journalctl -f` command.  
 These warnings are ignored because selinux = permissive.   
@@ -237,6 +237,8 @@ Allow this access for now by executing:
 `ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm`  
 `semodule -i my-phpfpm.pp`  
 Close web broswer and reopen it.  
+ ------------ selinux or not selinux ----------    
+
 `https://mail.ol26modk.com/setup.php`  
 Example.Generate setup password: `641fqAB4d`   
 
