@@ -229,8 +229,8 @@ To stop seeing these warnings.
 `dnf remove setroubleshoot`  
 Don't forget to install setroubleshoot with selinux=enforcing.   
 
-Selinux command for the first time.  
-Allow this access for now by executing:  
+Selinux is permissive and setroubleshoot is installed.    
+Allow this access for now by executing.  
 `ausearch -c 'doveadm' --raw | audit2allow -M my-doveadm`  
 `semodule -i my-doveadm.pp`  
 `ausearch -c 'doveconf' --raw | audit2allow -M my-doveconf`  
