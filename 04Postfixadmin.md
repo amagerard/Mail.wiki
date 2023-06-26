@@ -280,7 +280,7 @@ To stop seeing these warnings.
 `dnf remove setroubleshoot`  
 Don't forget to install setroubleshoot with selinux=enforcing. 
   
-Selinux command for the first time.  
+Selinux is permissive and setroubleshoot is installed.    
 Allow this access for now by executing.  
 `semanage fcontext -a -t httpd_sys_rw_content_t '/var/www/postfixadmin/templates_c'`  
 `restorecon -v '/var/www/postfixadmin/templates_c'`  
