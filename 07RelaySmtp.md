@@ -65,16 +65,5 @@ From an email account that you have created.
 Send an e-mail to an e-mail address from another domain  
 known to the Internet.  
 
-After sending a message to an external mail, please run the selinux commands.  
- `ausearch -c 'lmtp' --raw | audit2allow -M my-lmtp`  
- `semodule -i my-lmtp.pp`  
- `ausearch -c 'proxymap' --raw | audit2allow -M my-proxymap`  
- `semodule -i my-proxymap.pp`  
- `ausearch -c 'auth' --raw | audit2allow -M my-auth`  
- `semodule -i my-auth.pp`  
- `ausearch -c 'imap' --raw | audit2allow -M my-imap`  
- `semodule -i my-imap.pp`   
 
-Noticed.  
-Selinux is permissive but maybe following an update selinux remains enforcing.  
 
