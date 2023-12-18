@@ -24,6 +24,7 @@ curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup | bash
 dnf update 
 mariadb-upgrade -u root -p
 # update PHP 8.3
+dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.2.rpm  
 dnf module reset php 
 dnf module enable php:remi-8.3 
 dnf update 
