@@ -30,7 +30,7 @@ ExecStartPre=-/usr/sbin/restorecon -R /var/spool/postfix/pid/master.pid
 ## 8.3 Automatic restart.  
 If for some reason the dovecot or postfix services would be stopped.  
   
-### 8.3.3 dovecot.  
+### 8.3.1 dovecot.  
 `mkdir -p /etc/systemd/system/dovecot.service.d`  
 `vi /etc/systemd/system/dovecot.service.d/custom.conf`  
 ```vim  
@@ -45,7 +45,7 @@ wait 5 s.
 `systemctl status dovecot`  
   
   
-### 8.3.4 Postfix.  
+### 8.3.2 Postfix.  
 `mkdir -p /etc/systemd/system/postfix.service.d`  
 `vi /etc/systemd/system/postfix.service.d/custom.conf`  
 ```vim  
