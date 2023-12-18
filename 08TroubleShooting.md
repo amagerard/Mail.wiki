@@ -7,7 +7,7 @@
 |[7- RelaySmtp](./07RelaySmtp)|8- Troubleshoot| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
 # 8. Troubleshooting.  
-## 8.1 Service Postfix.  
+## 8.2 Service Postfix.  
 `systemctl status postfix`  
 The postfix service status displays this message.  
 `restorecon[4541]: /usr/sbin/restorecon: lstat(/var/spool/postfix/pid/master.pid) failed: No such file or director`    
@@ -27,10 +27,10 @@ ExecStartPre=-/usr/sbin/restorecon -R /var/spool/postfix/pid/master.pid
 `systemctl status postfix`  
 `reboot` and recheck postfix status.  
   
-## 8.2 Automatic restart.  
+## 8.3 Automatic restart.  
 If for some reason the dovecot or postfix services would be stopped.  
   
-### 8.2.3 dovecot.  
+### 8.3.3 dovecot.  
 `mkdir -p /etc/systemd/system/dovecot.service.d`  
 `vi /etc/systemd/system/dovecot.service.d/custom.conf`  
 ```vim  
@@ -45,7 +45,7 @@ wait 5 s.
 `systemctl status dovecot`  
   
   
-### 8.2.4 Postfix.  
+### 8.3.4 Postfix.  
 `mkdir -p /etc/systemd/system/postfix.service.d`  
 `vi /etc/systemd/system/postfix.service.d/custom.conf`  
 ```vim  
