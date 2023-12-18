@@ -46,12 +46,12 @@ All done!
 ```  
 ## 4.3 Php.  
 PHP installation from the remi repository.  
-`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.1.rpm`  
+`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.2.rpm`  
 Choose php version 8.  
 PHP module flow reset.  
 `dnf module reset php`  
-Enable PHP module stream: REMI-8.0.  
-`dnf module enable php:remi-8.0`  
+Enable PHP module stream: REMI-8.3.  
+`dnf module enable php:remi-8.3`  
 `dnf install -y php-fpm php-imap php-mbstring php-mysqlnd php-gd php-opcache php-json php-curl php-zip php-xml php-bz2 php-intl php-gmp php-pgsql`  
 `systemctl enable --now php-fpm`  
   
