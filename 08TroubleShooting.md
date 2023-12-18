@@ -7,7 +7,7 @@
 |[7- RelaySmtp](./07RelaySmtp)|8- Troubleshoot| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
 # 8. Troubleshooting.  
-## update december 18,2023.  
+## 8.1 update december 18,2023.  
 ```  
 vi /etc/crontab
 delete # at the line @reboot root setenforce 0 
