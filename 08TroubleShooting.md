@@ -7,6 +7,43 @@
 |[7- RelaySmtp](./07RelaySmtp)|8- Troubleshoot| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
 # 8. Troubleshooting.  
+## update december 18,2023.  
+```  
+vi /etc/crontab
+delete # at the line @reboot root setenforce 0 
+# disable all services 
+systemctl disable httpd  
+systemctl  disable mariadb
+systemctl disable php-fpm
+systemctl disable postfix
+systemctl disable dovecot
+reboot
+dnf update
+#update MariaDB - Perhaps you remove old MariaDb-server  
+curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup | bash 
+dnf update 
+mariadb-upgrade -u root -p
+# update PHP 8.3
+dnf module reset php 
+dnf module enable php:remi-8.3 
+dnf update 
+vi /etc/crontab
+add # at the line #@reboot root setenforce 0
+reboot
+# enable all services
+systemctl enable --now mariadb   
+systemctl status mariadb  
+systemctl enable --now httpd  
+systemctl status httpd  
+systemctl enable --now php-fpm  
+systemctl status php-fpm  
+systemctl enable --now postfix  
+systemctl status  postfix  
+systemctl enable --now dovecot  
+systemctl status dovecot  
+reboot
+# all is well
+```  
 ## 8.2 Service Postfix.  
 `systemctl status postfix`  
 The postfix service status displays this message.  
