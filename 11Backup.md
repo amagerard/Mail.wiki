@@ -9,9 +9,9 @@
 # 11. Backup.  
   
 ## 11.1 Save the posfixadmin database.  
-`mysqldump -u root -p postfixadmin > backup_postfixadmin.sql`  
+`mariadb-dump -u root -p postfixadmin > backup_postfixadmin.sql`  
 ## 11.2 Restore the postfixadmin database.  
-`mysql -u root -p postfixadmin < backup_postfixadmin.sql`  
+`mariadb -u root -p postfixadmin < backup_postfixadmin.sql`  
   
 ## 11.3 Virtual accounts folder.  
 `cd /var/vmail/<domain>`.  
