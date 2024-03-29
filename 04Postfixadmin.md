@@ -114,9 +114,9 @@ Add permission apache.
 ```  
 chmod 400 /etc/pki/tls/private/*
 chmod 400 /etc/pki/tls/certs/*
-setfacl -R -m u:apache:r  /etc/pki/tls/private/hermes.key  
-setfacl -R -m u:apache:r  /etc/pki/tls/certs/hermes.crt  
-setfacl -R -m u:apache:r  /etc/pki/tls/certs/CA.crt 
+setfacl  -m u:apache:r  /etc/pki/tls/private/hermes.key  
+setfacl  -m u:apache:r  /etc/pki/tls/certs/hermes.crt  
+setfacl  -m u:apache:r  /etc/pki/tls/certs/CA.crt 
 ```   
 #### 4.4.4.3 Configure apache.  
   
