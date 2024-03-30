@@ -202,7 +202,69 @@ http {
     include /etc/nginx/sites-enabled/*;  
 }  
 ```  
+Edit postfixadmin.conf.  
+` vi /etc/nginx/sites-available/postfixadmin.conf`  
+```  
+server {  
+        listen       80;  
+#        listen       [::]:80;  
+        server_name  _;  
+  
+         # redirect to https  
+         return 301 https://$host$request_uri;  
+        }  
+## Settings for a TLS enabled server.  
+#  
+server {  
+         listen       443 ssl http2;  
+#        listen       [::]:443 ssl http2;  
+         server_name  _;  
+         root         /var/www/postfixadmin/public;  
+         index  index.php index.html;  
+#  
+         ssl_certificate "/etc/ssl/certs/hermes.crt";  
+         ssl_certificate_key "/etc/ssl/private/hermes.key";  
+         ssl_session_cache shared:SSL:1m;  
+         ssl_session_timeout  10m;  
+         ssl_ciphers PROFILE=SYSTEM;  
+         ssl_prefer_server_ciphers on;  
+#        # Load configuration files for the default server block.  
+         include /etc/nginx/default.d/*.conf;  
+  
+# restrictions access  postfixadmin  
+        location / {  
+        try_files $uri $uri/ /index.php;  
+        allow 127.0.0.1;  
+        allow 192.168.20.0/24;  
+        deny all;  
+        }  
 
+### Connecting NGINX to PHP FPM  
+               location ~ ^/(.+\.php)$ { 
+               try_files $uri =404; 
+               fastcgi_pass unix:/run/php-fpm/www.sock;  
+               fastcgi_index index.php;   
+               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;   
+               include /etc/nginx/fastcgi_params; 
+                } 
+
+   # block access to files starting with.  
+             location ~ /\. {  
+             deny all; access_log off;  
+             log_not_found off;  
+              }  
+  
+        error_page 404 /404.html;  
+        location = /40x.html {  
+        }  
+#  
+        error_page 500 502 503 504 /50x.html;  
+        location = /50x.html {  
+        }  
+  
+        charset utf8;  
+ }  
+```  
 Create the link of the postfixadmin.conf file in the sites-enabled folder.  
 `ln -s /etc/nginx/sites-available/postfixadmin.conf /etc/nginx/sites-enabled/postfixadmin.conf`  
   
