@@ -66,7 +66,7 @@ Take the most recent version.
 `mv /var/www/postfixadmin-postfixadmin-3.3.13 /var/www/postfixadmin`  
 `mkdir /var/www/postfixadmin/templates_c`  
 `chmod 775 /var/www/postfixadmin/templates_c`  
-`chown -R apache:apache /var/www/postfixadmin`  
+`chown -R nginx:nginx /var/www/postfixadmin`  
 ### 4.4.2 Database.  
 Create the postfixadmin database and its administrator.  
 Example, the postfixadmin password is "D51mAB49!".   
@@ -88,19 +88,19 @@ $CONF['database_port'] = '3306';
 $CONF['database_user'] = 'postfixadmin';  
 $CONF['database_password'] = 'D51mAB49!';  
 $CONF['database_name'] = 'postfixadmin';  
-$CONF['encrypt'] = 'dovecot:BLF-CRYPT';  
+$CONF['encrypt'] = "php_crypt:SHA512::{SHA512-CRYPT}";  
 $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12"; 
 ?>  
 ```  
 `chown nginx:nginx /var/www/postfixadmin/config.local.php`  
   
-### 4.4.4 Apache(s).  
-#### 4.4.4.1 Installation apache(s).  
-`dnf install httpd`  
-`dnf install httpd mod_ssl`  
+### 4.4.4 NGINX.  
+#### 4.4.4.1 Installation nginx.  
+`dnf install nginx`  
+
   
-Add apache to group  dovecot.  
-`gpasswd -a apache dovecot`  
+Add nginx to group  dovecot.  
+`gpasswd -a nginx dovecot`  
 
 #### 4.4.4.2 Certificats.  
 Certificates are already created.  
