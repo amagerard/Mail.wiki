@@ -110,30 +110,24 @@ See [Dovecot - Create certificates](./03Dovecot) chapter 3.2
 /etc/ssl/private/hermes.key  
 /etc/ssl/certs/CA.crt  
 ```  
-Add permission apache.  
+Add permission nginx.  
 ```  
 chmod 400 /etc/pki/tls/private/*
 chmod 400 /etc/pki/tls/certs/*
-setfacl  -m u:apache:r  /etc/pki/tls/private/hermes.key  
-setfacl  -m u:apache:r  /etc/pki/tls/certs/hermes.crt  
-setfacl  -m u:apache:r  /etc/pki/tls/certs/CA.crt 
+setfacl  -m u:nginx:r  /etc/pki/tls/private/hermes.key  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/hermes.crt  
+setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt 
 ```   
-#### 4.4.4.3 Configure apache.  
+#### 4.4.4.3 Configure nginx.  
   
 Apache custom reconfiguration.  
   - Site configuration folder.  
-`mkdir /etc/httpd/sites-available`  
-- Folder of sites taken into account by apache.  
-`mkdir /etc/httpd/sites-enabled`  
-- Moved the default ssl.conf file.  
-`mv /etc/httpd/conf.d/ssl.conf /etc/httpd/sites-available/ssl_ori.conf`  
-```  
-Be careful after update httpd.    
-Update httpd restore `/etc/httpd/conf.d/ssl.conf`.    
-`mv /etc/httpd/conf.d/ssl.conf  /etc/httpd/sites-available/ssl_ori.conf`
-```
-- Configure httpd.conf.  
-`vi /etc/httpd/conf/httpd.conf`  
+`mkdir /etc/nginx/sites-available`  
+- Folder of sites taken into account by nginx.  
+`mkdir /etc/nginx/sites-enabled`  
+
+- Configure nginx.conf.  
+`vi /etc/nginx/nginx.conf`  
 ```   
 #Add the line "Listen 443" after "Listen 80".  
 Listen 80
