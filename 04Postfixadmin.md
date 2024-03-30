@@ -92,7 +92,7 @@ $CONF['encrypt'] = 'dovecot:BLF-CRYPT';
 $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12"; 
 ?>  
 ```  
-`chown apache:apache /var/www/postfixadmin/config.local.php`  
+`chown nginx:nginx /var/www/postfixadmin/config.local.php`  
   
 ### 4.4.4 Apache(s).  
 #### 4.4.4.1 Installation apache(s).  
