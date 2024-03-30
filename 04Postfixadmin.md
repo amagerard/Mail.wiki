@@ -322,7 +322,7 @@ Close web browser et reopen it with `https://mail.ol26modk.com`.
 Login:`<your username>@ol26modk.com` and password :`Animals26`.  
 
 ### 4.4.6 Troubleshoots.  
-You have :  
+- You have :  
 ```  
   ERROR: the templates_c directory doesn't exist or isn't writeable for the webserver
 ```  
@@ -334,7 +334,7 @@ group : nginx
 `systemctl restart php-fpm`  
 `systemctl restart nginx`  
 
- You have after open session.  
+-  You have after open session.  
 ```  
 Invalid token (session timeout; refresh the page and try again?)   
 ```  
@@ -344,7 +344,7 @@ Change apache group by nginx .
 `chgrp -R nginx  session`  
 `chgrp -R nginx wsdlcache`  
 
-If you have an error with BLF-CRYPT you can change to SHA-512.  
+- If you have an error with BLF-CRYPT you can change to SHA-512.  
 `vi /var/www/postfixadmin/config.local.php`  
 ```  
 $CONF['encrypt'] = "php_crypt:SHA512::{SHA512-CRYPT}";  
