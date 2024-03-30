@@ -127,75 +127,82 @@ Apache custom reconfiguration.
 `mkdir /etc/nginx/sites-enabled`  
 
 - Configure nginx.conf.  
+Edit nginx.conf  
+Before making a backup of your nginx.conf.  
+` cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf_backup`  
+Erase nginx.conf.  
+` > /etc/nginx/nginx.conf`  
+Edit nginx.conf.  
 `vi /etc/nginx/nginx.conf`  
-```   
-#Add the line "Listen 443" after "Listen 80".  
-Listen 80
-Listen 443  
-# Add  at the end of file.  
- Include /etc/httpd/sites-enabled  
 ```  
-`vi /etc/httpd/sites-available/postfixadmin.conf`  
+# For more information on configuration, see:  
+#   * Official English Documentation: http://nginx.org/en/docs/  
+#   * Official Russian Documentation: http://nginx.org/ru/docs/  
+  
+user nginx;  
+worker_processes auto;  
+error_log /var/log/nginx/error.log;  
+pid /run/nginx.pid;  
+  
+# Load dynamic modules. See /usr/share/doc/nginx/README.dynamic.  
+include /usr/share/nginx/modules/*.conf;  
+  
+events {  
+    worker_connections 1024;  
+}  
+  
+http {  
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '  
+                      '$status $body_bytes_sent "$http_referer" '  
+                      '"$http_user_agent" "$http_x_forwarded_for"';  
+  
+    access_log  /var/log/nginx/access.log  main;  
+  
+# -- nginx paranoia--  
+  
+    client_body_buffer_size 1k;  
+    client_max_body_size    1k;  
+    large_client_header_buffers 2 1k;  
+  
+  
+    # Prevent clickjacking attacks  
+    add_header X-Frame-Options "SAMEORIGIN" always;  
+  
+    # Add an HSTS header to your nginx server  
+    add_header Strict-Transport-Security "max-age=31536000; includeSubdomains; always";  
+  
+    # Cross-site scripting protection  
+    add_header X-XSS-Protection "1; mode=block";  
+  
+    # Prevention of MIME confusion-based attacks  
+    add_header X-Content-Type-Options "nosniff" always;  
+  
+    #  Hide X-Powered-By header  
+    proxy_hide_header X-Powered-By;  
+  
+    # Referrer policy  
+    add_header Referrer-Policy "origin-when-cross-origin" always;  
+  
+    #--End  nginx paranoia --  
+  
+    server_tokens      off;  
+    sendfile            on;  
+    tcp_nopush          on;  
+    tcp_nodelay         on;  
+    keepalive_timeout   65;  
+    types_hash_max_size 4096;  
+  
+    include             /etc/nginx/mime.types;  
+    default_type        application/octet-stream;  
+  
+    # Load modular configuration files from the /etc/nginx/conf.d directory.  
+    # See http://nginx.org/en/docs/ngx_core_module.html#include  
+    # for more information.  
+    include /etc/nginx/conf.d/*.conf;  
+    include /etc/nginx/sites-enabled/*;  
+}  
 ```  
-                      #  Virtualhost écoutant sur le port 80  
-    <VirtualHost *:80>  
-                     ## Name of the server to which the VHOST must answer  
-        ServerName mail.ol26modk.com  
-                     ## Redirection to https  
-        redirect permanent  /  https://mail.ol26modk.com/  
-    </VirtualHost>  
-  
-    <VirtualHost *:443>  
-                         # Name of the server to which the VHOST must answer  
-        ServerName mail.ol26modk.com  
-                         ## Webmaster's email  
-        ServerAdmin support@ol26modk.com  
-                        ## Site file root  
-        DocumentRoot /var/www/postfixadmin/public/  
-                         ## Site launch files  
-        DirectoryIndex index.php index.htm index.html  
-  
-                         # Logs files for Apache  
-        CustomLog "/var/log/httpd/postfixadmin-access_log" combined  
-        ErrorLog  "/var/log/httpd/postfixadmin-error_log"  
-  
-                         # strongest security  
-        SSLProtocol all -SSLv2 -SSLv3  
-        SSLCipherSuite HIGH:MEDIUM:!aNULL:!MD5:!SEED:!IDEA:!RC4  
-        SSLHonorCipherOrder on  
-  
-                         # files or are your certificates  
-                          # /etc/ssl link to  vers /etc/pki/tls/  
-        SSLCertificateFile   /etc/ssl/certs/hermes.crt  
-        SSLCertificateKeyFile  /etc/ssl/private/hermes.key  
-                           # SSLCertificateChainFile  
-        SSLCACertificateFile     /etc/ssl/certs/CA.crt  
-  
-                         ## Definition of rights on the file  
-        <Directory /var/www/postfixadmin/public/>  
-                         ##  Options chosen  
-         Options +FollowSymLinks -Indexes  -ExecCGI  
-                         ## The none option does not allow htaccess in a site  
-         AllowOverride   all  
-                        ## We allow everyone  
-                        # Require all granted  
-                       ##  Order for prohibitions, authorizations  
-        Order deny,allow  
-                       ## total prohibition   
-         Deny from all  
-                      ## authorizes everything  
-         Allow from all  
-                     ## Authorizes Group Apache  
-                     #Allow  from group teacher  
-                      ## Authorizes subnets  
-         Require ip  192.168.20.0/29 192.168.80.0/24 192.168.90.0/24 192.168.60.0/24  
-                     ## Ensure the higher security parameter of the files  
-         Satisfy all  
-                     ## Find of rights definitions  
-         </Directory>  
-                     ## End of the definition of VHOST  
-</VirtualHost>  
-```  
+
 Create the link of the postfixadmin.conf file in the sites-enabled folder.  
 `ln -s /etc/httpd/sites-available/postfixadmin.conf /etc/httpd/sites-enabled/postfixadmin.conf`  
   
