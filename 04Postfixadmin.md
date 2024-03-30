@@ -268,13 +268,7 @@ server {
 Create the link of the postfixadmin.conf file in the sites-enabled folder.  
 `ln -s /etc/nginx/sites-available/postfixadmin.conf /etc/nginx/sites-enabled/postfixadmin.conf`  
   
-`systemctl enable --now httpd`  
-
-Selinux command.  
-`setsebool -P domain_kernel_load_modules 1`  
-`systemctl restart httpd`  
-
-
+`systemctl enable --now nginx`  
   
 ###  4.4.5 Url postfixadmin.  
 Reminder:  
@@ -283,26 +277,7 @@ IP : `192.168.60.41`
  
 With a web browser.   
 `https://mail.ol26modk.com/setup.php`  
-  
- -------- selinux or not selinux ----------------------  
-Selinux warnings show in log with
-the `journalctl -f` command.  
-These warnings are ignored because selinux = permissive.   
-To stop seeing these warnings.  
-`dnf remove setroubleshoot`  
-Don't forget to install setroubleshoot with selinux=enforcing.   
 
-Selinux is permissive and setroubleshoot is installed.    
-Allow this access for now by executing.  
-`ausearch -c 'doveadm' --raw | audit2allow -M my-doveadm`  
-`semodule -i my-doveadm.pp`  
-`ausearch -c 'doveconf' --raw | audit2allow -M my-doveconf`  
-`semodule -i my-doveconf.pp`  
-`ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm`  
-`semodule -i my-phpfpm.pp`  
-Close web broswer and reopen it.  
- ------------ selinux or not selinux ----------    
-  
 `https://mail.ol26modk.com/setup.php`  
 Example.Generate setup password: `641fqAB4d`   
 
@@ -334,28 +309,32 @@ Administrator: `<your username>@ol26modk.com` and  Password:`Animals26`.
   
 Close web browser et reopen it with `https://mail.ol26modk.com`.     
 Login:`<your username>@ol26modk.com` and password :`Animals26`.  
-  
------------- selinux or not selinux ----------  
-Selinux warnings show in log with
-the `journalctl -f` command.  
-These warnings are ignored because selinux = permissive.   
-To stop seeing these warnings.  
-`dnf remove setroubleshoot`  
-Don't forget to install setroubleshoot with selinux=enforcing. 
-  
-Selinux is permissive and setroubleshoot is installed.    
-Allow this access for now by executing.  
-`semanage fcontext -a -t httpd_sys_rw_content_t '/var/www/postfixadmin/templates_c'`  
-`restorecon -v '/var/www/postfixadmin/templates_c'`  
-`setsebool -P httpd_unified 1`  
-`ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm`  
-`semodule -i my-phpfpm.pp`  
-  
-Close web broswer and reopen it.  
------------- selinux or not selinux ----------  
-  
-`https://mail.ol26modk.com`    
- Login:`<your username>@ol26modk.com` and password :`Animals26`.  
+
+You have :  
+```  
+  ERROR: the templates_c directory doesn't exist or isn't writeable for the webserver
+```  
+`vi /etc/php-fpm.d/www.conf`  
+```  
+user : nginx
+group : nginx
+```  
+`systemctl restart php-fpm`  
+`systemctl restart nginx`  
+ You have after open session.  
+```  
+Invalid token (session timeout; refresh the page and try again?)   
+```  
+`cd /var/lib/php`  
+Change apache group by nginx .  
+`chgrp -R nginx opcache`  
+`chgrp -R nginx  session`  
+`chgrp -R nginx wsdlcache`  
+
+
+
+
+
  
 
 
