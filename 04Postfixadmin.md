@@ -92,17 +92,6 @@ $CONF['encrypt'] = 'dovecot:BLF-CRYPT';
 $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12"; 
 ?>  
 ```  
-If you have an error with BLF-CRYPT you can change to SHA-512.  
-`vi /var/www/postfixadmin/config.local.php`  
-```  
-$CONF['encrypt'] = "php_crypt:SHA512::{SHA512-CRYPT}";  
-```  
-`vi /etc/dovecot/dovecot-sql.conf.ext`  
-```   
-default_pass_scheme = SHA512-CRYPT
-```  
-
-
 `chown nginx:nginx /var/www/postfixadmin/config.local.php`  
   
 ### 4.4.4 NGINX.  
