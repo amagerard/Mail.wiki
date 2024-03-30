@@ -321,6 +321,7 @@ Administrator: `<your username>@ol26modk.com` and  Password:`Animals26`.
 Close web browser et reopen it with `https://mail.ol26modk.com`.     
 Login:`<your username>@ol26modk.com` and password :`Animals26`.  
 
+### 4.4.6 Troubleshoots.  
 You have :  
 ```  
   ERROR: the templates_c directory doesn't exist or isn't writeable for the webserver
@@ -332,6 +333,7 @@ group : nginx
 ```  
 `systemctl restart php-fpm`  
 `systemctl restart nginx`  
+
  You have after open session.  
 ```  
 Invalid token (session timeout; refresh the page and try again?)   
