@@ -204,7 +204,7 @@ http {
 ```  
 
 Create the link of the postfixadmin.conf file in the sites-enabled folder.  
-`ln -s /etc/httpd/sites-available/postfixadmin.conf /etc/httpd/sites-enabled/postfixadmin.conf`  
+`ln -s /etc/nginx/sites-available/postfixadmin.conf /etc/nginx/sites-enabled/postfixadmin.conf`  
   
 `systemctl enable --now httpd`  
 
