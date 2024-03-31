@@ -91,15 +91,15 @@ Repeat the operation "delete of the account and create of the mail account" unti
 After fixing all selinux alerts.  
 Check services.  
 ```  
-systemctl enable --now mariadb   
+systemctl start  mariadb   
 systemctl status mariadb  
-systemctl enable --now nginx  
+systemctl start  nginx  
 systemctl status nginx  
-systemctl enable --now php-fpm  
+systemctl start  php-fpm  
 systemctl status php-fpm  
-systemctl enable --now postfix  
-systemctl status  postfix  
-systemctl enable --now dovecot  
+systemctl start  postfix  
+systemctl status postfix  
+systemctl start  dovecot  
 systemctl status dovecot  
 ```  
 #### 9.2.4 Finally, you can permanently enable selinux enforcing.  
