@@ -77,8 +77,6 @@ semodule -i my-phpfpm.pp
 ```  
 Type the answer.  
 `semodule -i my-phpfpm.pp`  
-```  
-   
 - 3- Create an email account with postfixadmin.  
 You will have an alert message from selinux with the proposal to do :  
 Example :  
