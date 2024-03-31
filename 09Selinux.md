@@ -37,7 +37,7 @@ cd `/var/vmail/ol26modk.com`
 `ol26modk.com` is the domain for this example.  
   
 Stop services on startup.  
-`systemctl disable httpd`  
+`systemctl disable nginx`  
 `systemctl disable mariadb`  
 `systemctl disable php-fpm`   
 `systemctl disable postfix`  
