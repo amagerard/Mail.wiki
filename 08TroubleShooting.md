@@ -46,7 +46,7 @@ reboot
 # all is well
 ```  
 ## 8.2 Service Postfix.  
-Bug resolved with version postfix-3.5.9-24.el9.x86_64 (2024-03-31).  
+#### Bug resolved with version postfix-3.5.9-24.el9.x86_64 (2024-03-31).  
 `systemctl status postfix`  
 The postfix service status displays this message.  
 `restorecon[4541]: /usr/sbin/restorecon: lstat(/var/spool/postfix/pid/master.pid) failed: No such file or director`    
