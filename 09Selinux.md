@@ -45,10 +45,6 @@ The log shows selinux errors and offers solution(s).
 `systemctl status <service>`  
 Restart the service as many times until you no longer have selinux alert messages.  
 
-
-#### 9.2.2  Go to the postfixadmin web interface to open a session.  
-View the log which will show selinux errors and offer you a solution.  
-
 Example:  
 ``` 
 When you should report this as a bug.
@@ -71,7 +67,11 @@ semodule -i my-phpfpm.pp
 ```  
 Type the answer.  
 `semodule -i my-phpfpm.pp`  
-#### 9.2.3  Create an email account with postfixadmin.  
+
+#### 9.2.2  Go to the postfixadmin web interface to open a session.  
+Create an email account with postfixadmin.  
+View the log which will show selinux errors and offer you a solution.  
+
 You will have an alert message from selinux with the proposal to do :  
 Example :  
 ```  
@@ -96,7 +96,7 @@ systemctl status postfix
 systemctl start  dovecot  
 systemctl status dovecot  
 ```  
-#### 9.2.4 Finally, you can permanently enable selinux enforcing.  
+#### 9.2.3 Finally, you can permanently enable selinux enforcing.  
 Switching to selinux "enforcing".   
 `vi /etc/crontab`  
 ```  
