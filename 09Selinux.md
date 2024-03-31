@@ -52,7 +52,7 @@ The log shows selinux errors and offers solution(s).
 Restart the service as many times until you no longer have selinux alert messages.  
 
 
-### 9.2.2  Go to the postfixadmin web interface to open a session.  
+#### 9.2.2  Go to the postfixadmin web interface to open a session.  
 View the log which will show selinux errors and offer you a solution.  
 
 Example:  
