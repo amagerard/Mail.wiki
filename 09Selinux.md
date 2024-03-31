@@ -7,7 +7,7 @@
 |[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| 9- Selinux|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
 # 9. Selinux  
-Noticed (2023/04/24).  
+Noticed (2024/04/31).  
 Permissive (permissive) mode can be considered a mode of debugging.  
 The Selinux rules are questioned, access errors are recorded in the logs,  
 but access will not be blocked.  
@@ -23,34 +23,22 @@ you need to install setroubleshoot.
 See [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux). Chapter 4.2.  
   
 ## 9.1 Selinux enforcing.  
-`vi /etc/crontab`  
-Put a "#" at the beginning of the line.  
-```  
-#@reboot root setenforce 0  
-```  
-If you have followed the version of my tutorial from the date of April 14, 2023,  
-you do not need to delete the already existing accounts.  
-  
-Delete all test virtual accounts created by Postfixadmin.  
-Delete the folders for these accounts.  
-cd `/var/vmail/ol26modk.com`  
-`ol26modk.com` is the domain for this example.  
-  
-Stop services on startup.  
-`systemctl disable nginx`  
-`systemctl disable mariadb`  
-`systemctl disable php-fpm`   
-`systemctl disable postfix`  
-`systemctl disable dovecot`  
-  
 Verify that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
 If not present, it will have to be installed.  
 `dnf install setroubleshoot`  
-Restart the machine.  
-`reboot` ou `init 6`  
+
+Put selinux enforcing.  
+`setenforce 1`  
   
-## 9.2 Troubleshooting alerts.  
+Stop services.  
+`systemctl stop  nginx`  
+`systemctl stop  mariadb`  
+`systemctl stop  php-fpm`   
+`systemctl stop  postfix`  
+`systemctl stop  dovecot`  
+  
+ ## 9.2 Troubleshooting alerts.  
   
 Open a console as root.  
 `journalctl -f`  
@@ -62,6 +50,31 @@ The log shows selinux errors and offers solution(s).
 `systemctl enable --now <service>`  
 `systemctl status <service>`  
 Restart the service as many times until you no longer have selinux alert messages.  
+
+Example:  
+``` 
+When you should report this as a bug.
+   You can generate a local policy module to allow this access.
+   Do
+   allow this access for now by executing:
+   # ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm
+   # semodule -X 300 -i my-phpfpm.pp
+```  
+You must do.  
+```  
+ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm 
+```  
+The answer will be.   
+``` 
+******************** IMPORTANT ***********************
+To make this policy package active, execute:
+
+semodule -i my-phpfpm.pp
+```  
+Type the answer.  
+`semodule -i my-phpfpm.pp`  
+```  
+
   
 2- Go to the postfixadmin web interface to open a session.  
 View the log which will show selinux errors and offer you a solution.  
