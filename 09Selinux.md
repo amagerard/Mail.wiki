@@ -45,11 +45,15 @@ Open a console as root.
   
 Open another console as root.  
   
-1-Start each service one by one and view what is displayed `journalctl -f`.  
+- 1- Start each service one by one and view what is displayed `journalctl -f`.  
 The log shows selinux errors and offers solution(s).  
 `systemctl enable --now <service>`  
 `systemctl status <service>`  
 Restart the service as many times until you no longer have selinux alert messages.  
+
+
+- 2- Go to the postfixadmin web interface to open a session.  
+View the log which will show selinux errors and offer you a solution.  
 
 Example:  
 ``` 
@@ -74,17 +78,16 @@ semodule -i my-phpfpm.pp
 Type the answer.  
 `semodule -i my-phpfpm.pp`  
 ```  
-
-  
-2- Go to the postfixadmin web interface to open a session.  
-View the log which will show selinux errors and offer you a solution.  
-  
-3-Create an email account with postfixadmin.  
+   
+- 3- Create an email account with postfixadmin.  
 You will have an alert message from selinux with the proposal to do :  
+Example :  
+```  
 `setsebool -P domain_can_mmap_files 1`  
 `setsebool -P httpd_can_network_connect 1`  
 `setsebool -P httpd_can_sendmail 1`   
 `setsebool -P nis_enabled 1`  
+```  
 Repeat the operation "delete of the account and create of the mail account" until you no longer have any selinux alert messages.  
   
 After fixing all selinux alerts.  
@@ -101,5 +104,12 @@ systemctl status  postfix
 systemctl enable --now dovecot  
 systemctl status dovecot  
 ```  
-Finally, restart your server.  
+- 4- Finally, you can permanently enable selinux enforcing.  
+Switching to selinux "enforcing".   
+`vi /etc/crontab`  
+```  
+# passage selinux enforcing  
+#@reboot root setenforce 0  
+```
+restart your server.  
 `reboot` ou `init 6`  
