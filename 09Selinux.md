@@ -45,14 +45,14 @@ Open a console as root.
   
 Open another console as root.  
   
-- 1- Start each service one by one and view what is displayed `journalctl -f`.  
+### 9.2.1 Start each service one by one and view what is displayed `journalctl -f`.  
 The log shows selinux errors and offers solution(s).  
 `systemctl enable --now <service>`  
 `systemctl status <service>`  
 Restart the service as many times until you no longer have selinux alert messages.  
 
 
-- 2- Go to the postfixadmin web interface to open a session.  
+### 9.2.2  Go to the postfixadmin web interface to open a session.  
 View the log which will show selinux errors and offer you a solution.  
 
 Example:  
@@ -77,7 +77,7 @@ semodule -i my-phpfpm.pp
 ```  
 Type the answer.  
 `semodule -i my-phpfpm.pp`  
-- 3- Create an email account with postfixadmin.  
+### 9.2.3  Create an email account with postfixadmin.  
 You will have an alert message from selinux with the proposal to do :  
 Example :  
 ```  
@@ -102,7 +102,7 @@ systemctl status  postfix
 systemctl enable --now dovecot  
 systemctl status dovecot  
 ```  
-- 4- Finally, you can permanently enable selinux enforcing.  
+### 9.2.4 Finally, you can permanently enable selinux enforcing.  
 Switching to selinux "enforcing".   
 `vi /etc/crontab`  
 ```  
