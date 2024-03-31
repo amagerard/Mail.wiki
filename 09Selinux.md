@@ -79,8 +79,8 @@ Check services.
 ```  
 systemctl enable --now mariadb   
 systemctl status mariadb  
-systemctl enable --now httpd  
-systemctl status httpd  
+systemctl enable --now nginx  
+systemctl status nginx  
 systemctl enable --now php-fpm  
 systemctl status php-fpm  
 systemctl enable --now postfix  
