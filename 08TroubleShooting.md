@@ -98,7 +98,11 @@ test: `pkill master`
 wait 5 s.  
 `systemctl status postfix`  
 ### 8.3.3 Command list.  
-Purge all queues.  
+- Purge all queues.  
 `postsuper -d ALL`  
-Queues list.  
+- Queues list.  
 ` postqueue -p`  
+- Mail Server : Mail Log Report : pflogsumm.  
+`dnf -y install postfix-perl-scripts`  
+ generate mail log summary for yesterday. 
+`perl /usr/sbin/pflogsumm -d yesterday /var/log/maillog`  
