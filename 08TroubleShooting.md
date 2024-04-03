@@ -104,5 +104,5 @@ wait 5 s.
 ` postqueue -p`  
 - Mail Server : Mail Log Report : pflogsumm.  
 `dnf -y install postfix-perl-scripts`  
- generate mail log summary for yesterday.   
+ Generate mail log summary for yesterday.   
 `perl /usr/sbin/pflogsumm -d yesterday /var/log/maillog`  
