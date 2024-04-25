@@ -57,6 +57,8 @@ Enable PHP module stream: REMI-8.3.
   
 ## 4.4 Postfixadmin.  
 ### 4.4.1 Installation.  
+Installation nginx.   
+`dnf install nginx`  
 Download Postfixadmin as it is not in the Almalinux distribution.  
 `https://github.com/postfixadmin/postfixadmin/`  
 Take the most recent version.  
@@ -96,8 +98,6 @@ $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12";
   
 ### 4.4.4 NGINX.  
 #### 4.4.4.1 Installation nginx.  
-`dnf install nginx`  
-
   
 Add nginx to group  dovecot.  
 `gpasswd -a nginx dovecot`  
