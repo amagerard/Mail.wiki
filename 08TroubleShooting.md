@@ -8,7 +8,7 @@
   
 # 8. Troubleshooting.  
 ## 8.1 Update april 25,2024.  
-## 8.1.1. Update MariaDB.  
+### 8.1.1. Update MariaDB.  
 ` vi /etc/yum.repos.d/mariadb.repo`  
 Change baseurl 11.X  by the latest version MariaDB.  
 `dnf update`  
@@ -17,7 +17,7 @@ Answer "no".
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
 `mariadb-upgrade -u root -p`  
-## 8.1.2. Remove all old kernel`  
+### 8.1.2. Remove all old kernel`  
 Find your kernel.  
 `uname -a `  
 See free space.  
