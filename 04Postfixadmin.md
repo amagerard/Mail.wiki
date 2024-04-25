@@ -230,12 +230,14 @@ server {
          ssl_prefer_server_ciphers on;  
 #        # Load configuration files for the default server block.  
          include /etc/nginx/default.d/*.conf;  
-  
+#
+# Be careful,only the subnets below are allowed.  
 # restrictions access  postfixadmin  
         location / {  
         try_files $uri $uri/ /index.php;  
         allow 127.0.0.1;  
         allow 192.168.20.0/24;  
+        allow 192.168.80.0/24;
         deny all;  
         }  
 
