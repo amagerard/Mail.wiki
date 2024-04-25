@@ -12,7 +12,7 @@
 ` vi /etc/yum.repos.d/mariadb.repo`  
 Change baseurl 11.X  by the latest version MariaDB.  
 `dnf update`  
-Answers "no" 
+Answer "no".  
 `dnf remove MariadDBserver`  
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
@@ -31,7 +31,7 @@ Now see free space.
 `df /boot`  
 ### 8.1.3 All update.  
 `dnf update`  
-Answers yes.  
+Answer "yes".  
 `reboot`  
  
 ## 8.2 Update december 18,2023.  
