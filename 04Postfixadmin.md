@@ -204,7 +204,7 @@ http {
 ```  
 Edit postfixadmin.conf.  
 ` vi /etc/nginx/sites-available/postfixadmin.conf`  
- Be careful,only the subnets `127.0.0.1  , 192.168.20.0/24 and 192..168.80.0/24` are allowed.   
+ Be careful,only the subnets `127.0.0.1  , 192.168.20.0/24 and 192.168.80.0/24` are allowed.   
 ```  
 server {  
         listen       80;  
