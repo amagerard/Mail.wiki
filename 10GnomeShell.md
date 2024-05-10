@@ -17,5 +17,5 @@ Restart without the graphical interface.
   
 `dnf groupremove  "Server with GUI"`  
 - Reinstall the missing packages.  
-`dnf install setroubleshoot wget cyrus-sasl-plain`  
+`dnf install setroubleshoot wget cyrus-sasl-plain open-vm-tools`  
   
