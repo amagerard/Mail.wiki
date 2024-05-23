@@ -120,7 +120,7 @@ setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt
 ```   
 #### 4.4.4.3 Configure nginx.  
   
-Apache custom reconfiguration.  
+Nginx custom reconfiguration.  
   - Site configuration folder.  
 `mkdir /etc/nginx/sites-available`  
 - Folder of sites taken into account by nginx.  
