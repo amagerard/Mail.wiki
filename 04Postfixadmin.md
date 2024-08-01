@@ -309,6 +309,9 @@ Refresh web browser.
 Example. Add SuperAdmin Account.  
 Setup password: `641fqAB4d`.  
 Administrator: `<your username>@ol26modk.com` and  Password:`Animals26`.   
+Beware php-fpm default configuration is apache.  
+You need to change for nginx.  
+Go to chapter 4.4.6 Troubleshoots.  
   
 Close web browser et reopen it with `https://mail.ol26modk.com`.     
 Login:`<your username>@ol26modk.com` and password :`Animals26`.  
