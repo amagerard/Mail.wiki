@@ -55,5 +55,5 @@ mydestination = ol26modk.com, $myhostname, localhost.$mydomain, localhost
 ## 2.4 Email Test.  
 echo "test mail" |mail -s  "Hello me again"  `<username>`@ol26modk.com  
 mail --> you have an email.  
-ls -l /var/mail ->  you should see see folder `<username>`.  
+ls -l /var/mail/<username>  ->  you should see see folder `<username>`.  
 more `/var/mail/<username>`  
