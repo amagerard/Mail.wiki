@@ -172,11 +172,6 @@ SASL Authentication between Postfix and Dovecot.
     group = postfix  
     }  
 
-# Postfix smtp-auth  
-  #unix_listener /var/spool/postfix/private/auth {  
-  #  mode = 0666  
-  #}  
-
   # Auth process is run as this user.  
   #user = $default_internal_user  
 }  
