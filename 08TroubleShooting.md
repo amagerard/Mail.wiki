@@ -138,7 +138,7 @@ RestartSec=5s
 test: `pkill master`  
 wait 5 s.  
 `systemctl status postfix`  
-### 8.3.3 Command list.  
+### 8.6 Command list.  
 - Purge all queues.  
 `postsuper -d ALL`  
 - Queues list.  
