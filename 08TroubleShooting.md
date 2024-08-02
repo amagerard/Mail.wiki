@@ -7,8 +7,22 @@
 |[7- RelaySmtp](./07RelaySmtp)|8- Troubleshoot| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
 # 8. Troubleshooting.  
-## 8.1 Update april 25,2024.  
-### 8.1.1. Update MariaDB.  
+## 8.1 Updated August 2, 2024  
+Installation from Red Hat 9.4.  
+Beware,there are differences with Almalinux 9.4.  
+But easily found.  
+
+Only checked on Ipad version IOS 15.6.  
+The email password must be strong and at least 8 characters.  
+The duration of the self-signed certificate must be one year only.  
+
+Usually I can select "trust" when the self-signed certificate is displayed on the Ipad.   
+This is no longer possible.  
+This may be a bug in IOS 15.6 and also is IOS 18.  
+The mail configuration on IOS 18 will be done in the apps.  
+
+## 8.2 Update april 25,2024.  
+### 8.2.1. Update MariaDB.  
 ` vi /etc/yum.repos.d/mariadb.repo`  
 Change baseurl 11.X  by the latest version MariaDB.  
 `dnf update`  
@@ -17,7 +31,7 @@ Answer "no".
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
 `mariadb-upgrade -u root -p`  
-### 8.1.2. Remove all old kernel`  
+### 8.2.2. Remove all old kernel`  
 Find your kernel.  
 `uname -a `  
 See free space.  
@@ -29,12 +43,12 @@ Remove old kernel.
 ` dnf remove kernel-core-XX`  
 Now see free space.  
 `df /boot`  
-### 8.1.3 All update.  
+### 8.2.3 All update.  
 `dnf update`  
 Answer "yes".  
 `reboot`  
  
-## 8.2 Update december 18,2023.  
+## 8.3 Update december 18,2023.  
 ```  
 vi /etc/crontab
 delete # at the line @reboot root setenforce 0 
@@ -72,7 +86,7 @@ systemctl status dovecot
 reboot
 # all is well
 ```  
-## 8.3 Service Postfix.  
+## 8.4 Service Postfix.  
 #### Bug resolved with version postfix-3.5.9-24.el9.x86_64 (2024-03-31).  
 `systemctl status postfix`  
 The postfix service status displays this message.  
@@ -93,10 +107,10 @@ ExecStartPre=-/usr/sbin/restorecon -R /var/spool/postfix/pid/master.pid
 `systemctl status postfix`  
 `reboot` and recheck postfix status.  
   
-## 8.4 Automatic restart.  
+## 8.5 Automatic restart.  
 If for some reason the dovecot or postfix services would be stopped.  
   
-### 8.4.1 dovecot.  
+### 8.5.1 dovecot.  
 `mkdir -p /etc/systemd/system/dovecot.service.d`  
 `vi /etc/systemd/system/dovecot.service.d/custom.conf`  
 ```vim  
@@ -111,7 +125,7 @@ wait 5 s.
 `systemctl status dovecot`  
   
   
-### 8.4.2 Postfix.  
+### 8.5.2 Postfix.  
 `mkdir -p /etc/systemd/system/postfix.service.d`  
 `vi /etc/systemd/system/postfix.service.d/custom.conf`  
 ```vim  
