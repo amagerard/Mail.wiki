@@ -8,7 +8,17 @@
   
 # 8. Troubleshooting.  
 
-## 8.1 Updated php-fpm August 28, 2024  
+## 8.1 Updated `php-fpm-8.3.11-1` August 28, 2024  
+-  You have after open session.  
+```  
+Invalid token (session timeout; refresh the page and try again?)   
+```  
+`cd /var/lib/php`  
+Change apache group by nginx .  
+`chgrp -R nginx opcache`  
+`chgrp -R nginx  session`  
+`chgrp -R nginx wsdlcache`  
+`systemctl restart php-fpm`  
 
 ## 8.2 Updated August 2, 2024  
 Installation from Red Hat 9.4.  
