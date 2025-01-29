@@ -1,7 +1,5 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/Mail  
+[amagerard/Home](../../TemplateVM/wiki/home)  
+### Redhat/Mail  
 |[1- Network](./01Network)|[2- Postfix](./02Postfix)|3- Dovecot|[4- Postfixadmin](./04Postfixadmin)|[5- PostfixMariaDB](./05PostfixMariaDB)|[6- DovecotMariaDB](./06DovecotMariaDB)|  
 |:---|:---|:---|:---|:---|:---|  
 |[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
@@ -9,6 +7,9 @@
 # 3. Dovecot.  
   
 ## 3.1  Part Two.  
+Part two: send and receive messages from local accounts.  
+SSL is enabled.  
+  
 Dovecot is the IMAP server.  
 It allows you to receive emails.  
 The ports used are: 143(TLS) , 993 (SSL).  
@@ -23,6 +24,11 @@ Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certif
 openssl genrsa  -out /etc/ssl/private/hermes.key 4096  
 openssl req -new  -days 365 -key /etc/ssl/private/hermes.key -out /etc/ssl/certs/hermes.csr  
 openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/hermes.crt -in /etc/ssl/certs/hermes.csr  
+  
+chmod 400 /etc/ssl/private/hermes.key  
+chmod 400 /etc/ssl/certs/hermes.crt  
+rm   /etc/ssl/certs/hermes.csr  
+  
 ```  
   
   
@@ -162,16 +168,12 @@ SASL Authentication between Postfix and Dovecot.
 `vi /etc/dovecot/conf.d/10-master.conf`  
 ```  
 # Postfix smtp-auth  
-  # To give the caller full permissions to lookup all users, set the mode to  
-  # something else than 0666 and Dovecot lets the kernel enforce the  
-  # permissions (e.g. 0777 allows everyone full permissions).  
-
     unix_listener  /var/spool/postfix/private/auth  {  
     mode = 0600  
     user = postfix  
     group = postfix  
     }  
-
+  
   # Auth process is run as this user.  
   #user = $default_internal_user  
 }  
