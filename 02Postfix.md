@@ -1,13 +1,11 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/Mail  
+[amagerard/Home](../../TemplateVM/wiki/home)  
+### RedHat/Mail  
 |[1- Network](./01Network)|2- Postfix|[3- Dovecot](./03Dovecot)|[4- Postfixadmin](./04Postfixadmin)|[5- PostfixMariaDB](./05PostfixMariaDB)|[6- DovecotMariaDB](./06DovecotMariaDB)|  
 |:---|:---|:---|:---|:---|:---|  
 |[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
 # 2. Install postfix with local accounts.  
-## 2.1 First part.  
+## 2.1 Part one.  
 Postfix is the smtp server.  
 It allows you to send emails.  
 SMTP ports are:  
@@ -16,10 +14,10 @@ The procedure resumes the installation of a Xiao Guoan mail server.
 Source : https://www.linuxbabe.com/mail-server/postfixadmin-ubuntu  
 Xiao Guoan gives more detailed information.  
 It is IMPORTANT to follow the order of installation.  
-- Part one: send messages to local accounts.  
+- __Part one__: send messages to local accounts.  
 SSL is not enabled.  
 - Part two: send and receive messages from local accounts.  
-SSL is enabled..  
+SSL is enabled.  
 - Part Three: Send and Receive Messages from virtual accounts.  
 Local accounts are disabled. SSL is enabled.  
   
@@ -53,7 +51,8 @@ mydestination = ol26modk.com, $myhostname, localhost.$mydomain, localhost
 `systemctl restart postfix`  
   
 ## 2.4 Email Test.  
-echo "test mail" |mail -s  "Hello me again"  `<username>`@ol26modk.com  
+`echo "test mail" |mail -s  "Hello me again"`  `<username>@ol26modk.com`  
 mail --> you have an email.  
 ls -l /var/mail/`<username>`  ->  you should see see folder `<username>`.  
 more `/var/mail/<username>`  
+  
