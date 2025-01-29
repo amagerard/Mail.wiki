@@ -16,7 +16,7 @@ January 27 ,2025.
 This is  the RedHat version 9.5  
 MariaDB-server-11.6.2  
 php 8.4  
-postfixadmin  
+postfixadmin  3.2.15
 dovecot 2.3.16-14  
 postfix 3.5.25-1  
 It's not apache but nginx  
