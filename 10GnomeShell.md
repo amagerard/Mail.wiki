@@ -24,4 +24,4 @@ Remove Firewalld.
 `dnf remove firewalld`  
   
 Reinstall the missing packages.  
-`dnf install setroubleshoot wget open-vm-tools`  
+`dnf install setroubleshoot setools-console wget open-vm-tools`  
