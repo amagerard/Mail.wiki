@@ -1,34 +1,29 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/Mail  
+[amagerard/Home](../../TemplateVM/wiki/home)  
+### RedHat/Mail  
 |[1- Network](./01Network)|[2- Postfix](./02Postfix)|[3- Dovecot](./03Dovecot)|[4- Postfixadmin](./04Postfixadmin)|[5- PostfixMariaDB](./05PostfixMariaDB)|[6- DovecotMariaDB](./06DovecotMariaDB)|  
 |:---|:---|:---|:---|:---|:---|  
 |[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| 9- Selinux|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
-# 9. Selinux  
-Noticed (2024/04/31).  
-Permissive (permissive) mode can be considered a mode of debugging.  
-The Selinux rules are questioned, access errors are recorded in the logs,  
-but access will not be blocked.  
-When Selinux is disabled (Disabled), access is not limited,  
-and nothing is saved in the logs. 
-
-See [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux). Chapter 4.2.  
+# 9. Selinux.  
   
-## 9.1 Selinux enforcing.  
-Verify that setroubleshoot is present.  
+See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
+  
+## 9.1 Selinux Enforcing.  
+Check that setroubleshoot is present.  
 `rpm -qa| grep setroubleshoot`  
+`rpm -qa| grep setools-console`  
 If not present, it will have to be installed.  
-`dnf install setroubleshoot`  
-
-Put selinux enforcing.  
-`setenforce 1`  
+`dnf install setroubleshoot setools-console`  
   
+ selinux is permissive.  
+`getenforce`  
+```  
+Permissive  
+```  
 Stop services.  
 `systemctl stop  nginx`  
 `systemctl stop  mariadb`  
-`systemctl stop  php-fpm`   
+`systemctl stop  php-fpm`  
 `systemctl stop  postfix`  
 `systemctl stop  dovecot`  
   
@@ -36,56 +31,50 @@ Stop services.
   
 Open a console as root.  
 `journalctl -f`  
+or  
+`journalctl -t setroubleshoot`  
+or  
+`journalctl | grep ausearch`  
+  
   
 Open another console as root.  
   
-#### 9.2.1 Start each service one by one and view what is displayed `journalctl -f`.  
+## 9.3 Troubleshooting alerts.  
 The log shows selinux errors and offers solution(s).  
-`systemctl enable --now <service>`  
+`systemctl start  <service>`  
 `systemctl status <service>`  
-Restart the service as many times until you no longer have selinux alert messages.  
-
+  
 Example:  
-``` 
-When you should report this as a bug.
-   You can generate a local policy module to allow this access.
-   Do
-   allow this access for now by executing:
-   # ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm
-   # semodule -X 300 -i my-phpfpm.pp
+```  
+When you should report this as a bug.  
+   You can generate a local policy module to allow this access.  
+   Do  
+   allow this access for now by executing:  
+   # ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm  
+   # semodule -X 300 -i my-phpfpm.pp  
 ```  
 You must do.  
 ```  
-ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm 
+ausearch -c 'php-fpm' --raw | audit2allow -M my-phpfpm  
 ```  
-The answer will be.   
-``` 
-******************** IMPORTANT ***********************
-To make this policy package active, execute:
-
-semodule -i my-phpfpm.pp
+The answer will be.  
+```   
+******************** IMPORTANT ***********************  
+To make this policy package active, execute:  
+  
+semodule -i my-phpfpm.pp  
 ```  
 Type the answer.  
 `semodule -i my-phpfpm.pp`  
-
-#### 9.2.2  Go to the postfixadmin web interface to open a session.  
-Create an email account with postfixadmin.  
-View the log which will show selinux errors and offer you a solution.  
-
-You will have an alert message from selinux with the proposal to do :  
-Example :  
-```  
-`setsebool -P domain_can_mmap_files 1`  
-`setsebool -P httpd_can_network_connect 1`  
-`setsebool -P httpd_can_sendmail 1`   
-`setsebool -P nis_enabled 1`  
-```  
-Repeat the operation "delete of the account and create of the mail account" until you no longer have any selinux alert messages.  
+  
+Restart the service as many times until you no longer have selinux alert messages.  
+  
   
 After fixing all selinux alerts.  
 Check services.  
+  
 ```  
-systemctl start  mariadb   
+systemctl start  mariadb  
 systemctl status mariadb  
 systemctl start  nginx  
 systemctl status nginx  
@@ -96,12 +85,30 @@ systemctl status postfix
 systemctl start  dovecot  
 systemctl status dovecot  
 ```  
-#### 9.2.3 Finally, you can permanently enable selinux enforcing.  
-Switching to selinux "enforcing".   
+  
+But this is not enough.  
+Selinux blocks access to web applications.  
+You must redo exactly all operations on the web interface and check for selinux errors in the log.  
+  
+  
+## 9.4  Selinux enforcing.  
+If you managed to delete all the selinux messages, I say congratulations.  
+  
+Switching to selinux "enforcing".  
 `vi /etc/crontab`  
 ```  
-# passage selinux enforcing  
+# enable selinux enforcing  
 #@reboot root setenforce 0  
-```
+```  
 restart your server.  
 `reboot` ou `init 6`  
+  
+## 9.5 Selinux garbage files.  
+Selinux creates files that start with `my-<..> .pp`.  
+I didn't find the reason why and whose fault it is.  
+I delete all these files.  
+`cd /`  
+`find . -name my-"*".pp -exec rm {} \;`  
+  
+  
+  
