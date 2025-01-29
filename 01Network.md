@@ -12,11 +12,11 @@ You need a dns server. See [dns installation](../../PowerDNS/wiki/02Network).
 This tutorial is with Gnome shell already installed.  
   
 ```  
-January 27 ,2025.  
+January 29 ,2025.  
 This is  the RedHat version 9.5  
 MariaDB-server-11.6.2  
 php 8.4  
-postfixadmin  3.2.15
+postfixadmin  3.3.15
 dovecot 2.3.16-14  
 postfix 3.5.25-1  
 It's not apache but nginx  
