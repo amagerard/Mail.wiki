@@ -11,7 +11,7 @@ It allows you to send emails.
 SMTP ports are:  
 25 (no encryption), 587 (TLS), 465 (SSL).  
 The procedure resumes the installation of a Xiao Guoan mail server.  
-Source : https://www.linuxbabe.com/mail-server/postfixadmin-ubuntu  
+Source : `https://www.linuxbabe.com/mail-server/postfixadmin-ubuntu`  
 Xiao Guoan gives more detailed information.  
 It is IMPORTANT to follow the order of installation.  
 - __Part one__: send messages to local accounts.  
