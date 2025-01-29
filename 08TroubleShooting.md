@@ -6,7 +6,11 @@
   
 # 8. Troubleshooting.  
 
-## 8.1 Updated `php-fpm-8.3.11-1` August 28, 2024  
+## 8.1 New installation with RedHat 9.5. 
+January 29, 2025. 
+I did a clean install again.
+
+## 8.2 Updated `php-fpm-8.3.11-1` August 28, 2024  
 -  You have after open session.  
 ```  
 Invalid token (session timeout; refresh the page and try again?)   
@@ -18,7 +22,7 @@ Change apache group by nginx .
 `chgrp -R nginx wsdlcache`  
 `systemctl restart php-fpm`  
 
-## 8.2 Updated August 2, 2024  
+## 8.3 Updated August 2, 2024  
 Installation from Red Hat 9.4.  
 Beware,there are differences with Almalinux 9.4.  
 But easily found.  
@@ -32,8 +36,8 @@ This is no longer possible.
 This may be a bug in IOS 15.6 and also is IOS 18.  
 The mail configuration on IOS 18 will be done in the apps.  
 
-## 8.3 Update april 25,2024.  
-### 8.3.1. Update MariaDB.  
+## 8.4 Update april 25,2024.  
+### 8.4.1. Update MariaDB.  
 ` vi /etc/yum.repos.d/mariadb.repo`  
 Change baseurl 11.X  by the latest version MariaDB.  
 `dnf update`  
@@ -42,7 +46,7 @@ Answer "no".
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
 `mariadb-upgrade -u root -p`  
-### 8.3.2. Remove all old kernel`  
+### 8.4.2. Remove all old kernel`  
 Find your kernel.  
 `uname -a `  
 See free space.  
@@ -54,7 +58,7 @@ Remove old kernel.
 ` dnf remove kernel-core-XX`  
 Now see free space.  
 `df /boot`  
-### 8.2.3 All update.  
+### 8.4.3 All update.  
 `dnf update`  
 Answer "yes".  
 `reboot`  
