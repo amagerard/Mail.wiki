@@ -1,10 +1,8 @@
-  
-  
-[Almalinux](../../TemplateVM/wiki/home)  
-### Almalinux/Mail  
+[amagerard/Home](../../TemplateVM/wiki/home)  
+### Redhat/Mail  
 |[1- Network](./01Network)|[2- Postfix](./02Postfix)|[3- Dovecot](./03Dovecot)|[4- Postfixadmin](./04Postfixadmin)|[5- PostfixMariaDB](./05PostfixMariaDB)|[6- DovecotMariaDB](./06DovecotMariaDB)|  
 |:---|:---|:---|:---|:---|:---|  
-|7- RelaySmtp|[8- Troubleshoot](./08Troubleshooting)| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)| |   
+|7- RelaySmtp|[8- Troubleshoot](./08Troubleshooting)| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)| |  
   
 # 7. Relay-smtp.  
 The mail server is not known to the internet.  
@@ -64,10 +62,10 @@ Create smarthost_passwd.db file.
 From an email account that you have created.  
 Send an e-mail to an e-mail address from another domain  
 known to the Internet.  
-
-Please reinstall  cyrus-sasl-plain  if you uninstall gnome.   
-
-
-
-
-
+  
+Please reinstall  cyrus-sasl-plain  if you uninstall gnome.  
+  
+  
+  
+  
+  
