@@ -123,7 +123,7 @@ $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12";
 ```  
 `chown nginx:nginx /var/www/postfixadmin/config.local.php`  
   
-### 4.4.4 NGINX.  
+### 4.4.4 NGINX (SSL).  
 #### 4.4.4.1 Installation nginx.  
   
 Add nginx to group  dovecot.  
