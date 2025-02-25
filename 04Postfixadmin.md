@@ -1,5 +1,5 @@
 
-[amagerard/Home](../../TemplateVM/wiki/home)  
+[HOME](../../TemplateVM/wiki/home)  
 ### RedHat/Mail  
 |[1- Network](./01Network)|[2- Postfix](./02Postfix)|[3- Dovecot](./03Dovecot)|4- Postfixadmin|[5- PostfixMariaDB](./05PostfixMariaDB)|[6- DovecotMariaDB](./06DovecotMariaDB)|  
 |:---|:---|:---|:---|:---|:---|  
