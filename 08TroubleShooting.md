@@ -27,8 +27,14 @@ located in the Windows user's Thunderbird profile.
 Then copy and paste this file into the Mac user's profile.  
 
 
-
-
+You can edit the cert_override.txt file  
+because, in their great generosity, the Thunderbird developer has allowed us to configure imap.  
+It is clearly written that you should not edit cert_override.txt.  
+But it is possible with the vi editor.  
+Use the `yy` and `p` commands to copy and paste the lines to be added.  
+Replace imap with smtp and the ports.  
+Use the `:set list` command to check for hidden characters.  
+And save to finish.  
 
 ## 8.2 New installation with RedHat 9.5. 
 January 29, 2025. 
