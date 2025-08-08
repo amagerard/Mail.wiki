@@ -6,11 +6,27 @@
   
 # 8. Troubleshooting.  
 
-## 8.1 New installation with RedHat 9.5. 
+## 8.1 August 8, 2026  
+The latest versions of Thunderbird and self-signed certificates are no longer possible.   
+The fault lies with the Thunderbird developers.  
+
+My simplest solution is to download the Thunderbird 128 ESR version.  
+Disconnect the network during installation.  
+Do not allow updates in the Thunderbird settings.  
+Reconnect the network.  
+Set up an SSL and TLS email account.  
+Send and receive messages using SSL and TLS.  
+Allow Thunderbird updates.  
+Upgrade to the latest version of Thunderbird.   
+Add another email account.  
+
+
+
+## 8.2 New installation with RedHat 9.5. 
 January 29, 2025. 
 I did a clean install again.
 
-## 8.2 Updated `php-fpm-8.3.11-1` August 28, 2024  
+## 8.3 Updated `php-fpm-8.3.11-1` August 28, 2024  
 -  You have after open session.  
 ```  
 Invalid token (session timeout; refresh the page and try again?)   
@@ -22,7 +38,7 @@ Change apache group by nginx .
 `chgrp -R nginx wsdlcache`  
 `systemctl restart php-fpm`  
 
-## 8.3 Updated August 2, 2024  
+## 8.4 Updated August 2, 2024  
 Installation from Red Hat 9.4.  
 Beware,there are differences with Almalinux 9.4.  
 But easily found.  
@@ -36,8 +52,8 @@ This is no longer possible.
 This may be a bug in IOS 15.6 and also is IOS 18.  
 The mail configuration on IOS 18 will be done in the apps.  
 
-## 8.4 Update april 25,2024.  
-### 8.4.1. Update MariaDB.  
+## 8.5 Update april 25,2024.  
+### 8.5.1. Update MariaDB.  
 ` vi /etc/yum.repos.d/mariadb.repo`  
 Change baseurl 11.X  by the latest version MariaDB.  
 `dnf update`  
@@ -58,12 +74,12 @@ Remove old kernel.
 ` dnf remove kernel-core-XX`  
 Now see free space.  
 `df /boot`  
-### 8.4.3 All update.  
+### 8.5.3 All update.  
 `dnf update`  
 Answer "yes".  
 `reboot`  
  
-## 8.4 Update december 18,2023.  
+## 8.6 Update december 18,2023.  
 ```  
 vi /etc/crontab
 delete # at the line @reboot root setenforce 0 
@@ -101,7 +117,7 @@ systemctl status dovecot
 reboot
 # all is well
 ```  
-## 8.5 Service Postfix.  
+## 8.7 Service Postfix.  
 #### Bug resolved with version postfix-3.5.9-24.el9.x86_64 (2024-03-31).  
 `systemctl status postfix`  
 The postfix service status displays this message.  
@@ -122,10 +138,10 @@ ExecStartPre=-/usr/sbin/restorecon -R /var/spool/postfix/pid/master.pid
 `systemctl status postfix`  
 `reboot` and recheck postfix status.  
   
-## 8.6 Automatic restart.  
+## 8.8 Automatic restart.  
 If for some reason the dovecot or postfix services would be stopped.  
   
-### 8.6.1 dovecot.  
+### 8.8.1 dovecot.  
 `mkdir -p /etc/systemd/system/dovecot.service.d`  
 `vi /etc/systemd/system/dovecot.service.d/custom.conf`  
 ```vim  
@@ -140,7 +156,7 @@ wait 5 s.
 `systemctl status dovecot`  
   
   
-### 8.6.2 Postfix.  
+### 8.8.2 Postfix.  
 `mkdir -p /etc/systemd/system/postfix.service.d`  
 `vi /etc/systemd/system/postfix.service.d/custom.conf`  
 ```vim  
