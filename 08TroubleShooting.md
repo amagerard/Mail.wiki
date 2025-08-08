@@ -15,7 +15,7 @@ My simplest solution is to download the Thunderbird 128 ESR version.
 Disconnect the network during installation.  
 Do not allow updates in the Thunderbird settings.  
 Reconnect the network.  
-Set up an SSL and TLS email account.  
+Set up an SSL and STARTTLS email account.  
 Send and receive messages using SSL and TLS.  
 Allow Thunderbird updates.  
 Upgrade to the latest version of Thunderbird.   
