@@ -10,6 +10,7 @@
 The latest versions of Thunderbird and self-signed certificates are no longer possible.   
 The fault lies with the Thunderbird developers.  
 
+For Windows.
 My simplest solution is to download the Thunderbird 128 ESR version.  
 Disconnect the network during installation.  
 Do not allow updates in the Thunderbird settings.  
@@ -19,6 +20,13 @@ Send and receive messages using SSL and TLS.
 Allow Thunderbird updates.  
 Upgrade to the latest version of Thunderbird.   
 Add another email account.  
+
+For Macs.
+You can retrieve the cert_override.txt file  
+located in the Windows user's Thunderbird profile.  
+Then copy and paste this file into the Mac user's profile.  
+
+
 
 
 
