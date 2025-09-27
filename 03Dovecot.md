@@ -27,7 +27,6 @@ openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/hermes.crt -in /etc/
   
 chmod 400 /etc/ssl/private/hermes.key  
 chmod 400 /etc/ssl/certs/hermes.crt  
-rm   /etc/ssl/certs/hermes.csr  
   
 ```  
   
