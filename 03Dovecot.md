@@ -153,7 +153,7 @@ service lmtp {
 ```  
 #mailbox_transport = lmtp:unix:/var/lib/imap/socket/lmtp  
 mailbox_transport = lmtp:unix:private/dovecot-lmtp  
-# mettre à la fin du fichier  
+# Add at the end file  
 smtputf8_enable = no  
 ```  
 `vi /etc/dovecot/conf.d/10-auth.conf`  
