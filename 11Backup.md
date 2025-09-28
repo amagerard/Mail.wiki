@@ -22,7 +22,7 @@ Restore only date.
   
 Change password.   
 `mariadb -u root -p mysql`  
-`MariaDB [mysql]> select user,host,passsword from mysql.user;`  
+`MariaDB [mysql]> select user,host,password from mysql.user;`  
 `alter user 'username'@'localhost' identified by 'NewPassword';`  
   
     
