@@ -344,7 +344,7 @@ Login:`<your username>@ol26modk.com` and password :`Animals26`.
 __If you do not have access to the web interface or you have doveadm errors__. 
 
 Generate the setup password from the command line.  
-`doveadm pw -s BLF-CRYPT -r 12`
+`doveadm pw -s BLF-CRYPT -r 12`  
 Enter your password   `641fqAB4d`.  
 You get. 
 `{BLF-CRYPT}$2y$12$j/kUXXUKM.zfh7icb/G95./0E9V7Z0v9YiN21lUXR6aL0fMdVZWxe`  
