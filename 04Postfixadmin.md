@@ -341,12 +341,32 @@ Go to chapter 4.4.6 Troubleshoots.
 Close web browser et reopen it with `https://mail.ol26modk.com`.  
 Login:`<your username>@ol26modk.com` and password :`Animals26`.  
   
-  
-  
-  
-  
-  
-  
-  
-  
-  
+__If you do not have access to the web interface or you have doveadm errors__. 
+
+Generate the setup password from the command line.  
+`doveadm pw -s BLF-CRYPT -r 12`
+Enter your password   `641fqAB4d`.  
+You get. 
+`{BLF-CRYPT}$2y$12$j/kUXXUKM.zfh7icb/G95./0E9V7Z0v9YiN21lUXR6aL0fMdVZWxe`  
+
+`vi /var/www/postfixadmin/config.local.php`  
+```  
+<?php  
+$CONF['configured'] = true;  
+$CONF['database_type'] = 'mysql';  
+$CONF['database_host'] = 'localhost';  
+$CONF['database_port'] = '3306';  
+$CONF['database_user'] = 'postfixadmin';  
+$CONF['database_password'] = 'D51mAB49!';  
+$CONF['database_name'] = 'postfixadmin';  
+$CONF['setup_password'] = '$2y$12$j/kUXXUKM.zfh7icb/G95./0E9V7Z0v9YiN21lUXR6aL0fMdVZWxe';  
+?>  
+```  
+Refresh web browser.  
+`https://mail.ol26modk.com/setup.php`  
+Example. Add SuperAdmin Account.  
+Setup password: `641fqAB4d`.  
+Administrator: `<your username>@ol26modk.com` and  Password:`Animals26`.  
+Close web browser et reopen it with `https://mail.ol26modk.com`.  
+Login:`<your username>@ol26modk.com` and password :`Animals26`.  
+
