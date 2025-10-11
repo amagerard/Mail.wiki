@@ -6,8 +6,7 @@
   
 # 8. Troubleshooting.  
 ## 8.1 October 10,2025.  
-Postfixadmin no longer works with the configuration  
-`/var/www/postfixadmin/config.local.php`  
+Postfixadmin no longer works with the configuration `/var/www/postfixadmin/config.local.php`  
 
 While waiting to find a solution.  
 
