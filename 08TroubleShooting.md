@@ -67,7 +67,7 @@ user_query = SELECT maildir, 2000 AS uid, 2000 AS gid FROM mailbox WHERE usernam
 iterate_query = SELECT username AS user FROM mailbox  
 ```  
 
-## 8.1 August 8, 2025  
+## 8.2 August 8, 2025  
 The latest versions of Thunderbird and self-signed certificates are no longer possible.   
 The fault lies with the Thunderbird developers.  
 
@@ -97,11 +97,11 @@ Replace imap with smtp and the ports.
 Use the `:set list` command to check for hidden characters.  
 And save to finish.  
 
-## 8.2 New installation with RedHat 9.5. 
+## 8.3 New installation with RedHat 9.5. 
 January 29, 2025. 
 I did a clean install again.
 
-## 8.3 Updated `php-fpm-8.3.11-1` August 28, 2024  
+## 8.4 Updated `php-fpm-8.3.11-1` August 28, 2024  
 -  You have after open session.  
 ```  
 Invalid token (session timeout; refresh the page and try again?)   
@@ -113,7 +113,7 @@ Change apache group by nginx .
 `chgrp -R nginx wsdlcache`  
 `systemctl restart php-fpm`  
 
-## 8.4 Updated August 2, 2024  
+## 8.5 Updated August 2, 2024  
 Installation from Red Hat 9.4.  
 Beware,there are differences with Almalinux 9.4.  
 But easily found.  
@@ -127,8 +127,8 @@ This is no longer possible.
 This may be a bug in IOS 15.6 and also is IOS 18.  
 The mail configuration on IOS 18 will be done in the apps.  
 
-## 8.5 Update april 25,2024.  
-### 8.5.1. Update MariaDB.  
+## 8.6 Update april 25,2024.  
+### 8.6.1. Update MariaDB.  
 ` vi /etc/yum.repos.d/mariadb.repo`  
 Change baseurl 11.X  by the latest version MariaDB.  
 `dnf update`  
@@ -137,7 +137,7 @@ Answer "no".
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
 `mariadb-upgrade -u root -p`  
-### 8.4.2. Remove all old kernel`  
+### 8.6.2. Remove all old kernel`  
 Find your kernel.  
 `uname -a `  
 See free space.  
@@ -149,12 +149,12 @@ Remove old kernel.
 ` dnf remove kernel-core-XX`  
 Now see free space.  
 `df /boot`  
-### 8.5.3 All update.  
+### 8.6.3 All update.  
 `dnf update`  
 Answer "yes".  
 `reboot`  
  
-## 8.6 Update december 18,2023.  
+## 8.7 Update december 18,2023.  
 ```  
 vi /etc/crontab
 delete # at the line @reboot root setenforce 0 
@@ -192,7 +192,7 @@ systemctl status dovecot
 reboot
 # all is well
 ```  
-## 8.7 Service Postfix.  
+## 8.8 Service Postfix.  
 #### Bug resolved with version postfix-3.5.9-24.el9.x86_64 (2024-03-31).  
 `systemctl status postfix`  
 The postfix service status displays this message.  
@@ -213,10 +213,10 @@ ExecStartPre=-/usr/sbin/restorecon -R /var/spool/postfix/pid/master.pid
 `systemctl status postfix`  
 `reboot` and recheck postfix status.  
   
-## 8.8 Automatic restart.  
+## 8.9 Automatic restart.  
 If for some reason the dovecot or postfix services would be stopped.  
   
-### 8.8.1 dovecot.  
+### 8.9.1 dovecot.  
 `mkdir -p /etc/systemd/system/dovecot.service.d`  
 `vi /etc/systemd/system/dovecot.service.d/custom.conf`  
 ```vim  
@@ -231,7 +231,7 @@ wait 5 s.
 `systemctl status dovecot`  
   
   
-### 8.8.2 Postfix.  
+### 8.9.2 Postfix.  
 `mkdir -p /etc/systemd/system/postfix.service.d`  
 `vi /etc/systemd/system/postfix.service.d/custom.conf`  
 ```vim  
