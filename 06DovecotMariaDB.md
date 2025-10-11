@@ -32,7 +32,7 @@ auth_debug_passwords = yes
 driver = mysql  
 connect = host=localhost dbname=postfixadmin user=postfixadmin password=D51mAB49!  
 #  
-default_pass_scheme = BLF-CRYPT  
+default_pass_scheme = DES-CRYPT  
 #  
 password_query = SELECT username AS user,password FROM mailbox WHERE username = '%u' AND active='1'  
 #  
