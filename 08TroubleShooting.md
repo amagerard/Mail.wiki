@@ -5,8 +5,68 @@
 |[7- RelaySmtp](./07RelaySmtp)|8- Troubleshoot| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Backup](./11Backup)||  
   
 # 8. Troubleshooting.  
+## 8.1 October 10,2025.  
+Postfixadmin no longer works with the configuration  
+`/var/www/postfixadmin/config.local.php`  
+While waiting to find a solution.  
 
-## 8.1 August 8, 2026  
+Edit config.local.php.  
+
+`vi /var/www/postfixadmin/config.local.php`  
+```  
+<?php  
+$CONF['configured'] = true;  
+$CONF['database_type'] = 'mysql';  
+$CONF['database_host'] = 'localhost';  
+$CONF['database_port'] = '3306';  
+$CONF['database_user'] = 'postfixadmin';  
+$CONF['database_password'] = 'D51mAB49!';  
+$CONF['database_name'] = 'postfixadmin';  
+?>  
+```  
+`chown nginx:nginx /var/www/postfixadmin/config.local.php`  
+
+Generate the setup superadmin password from the command line.  
+`doveadm pw -s BLF-CRYPT -r 12`
+Enter your superadmin password   `641fqAB4d`.  
+You get. 
+`{BLF-CRYPT}$2y$12$j/kUXXUKM.zfh7icb/G95./0E9V7Z0v9YiN21lUXR6aL0fMdVZWxe`  
+
+The BLF-CRYPT password is : `$2y$12$j/kUXXUKM.zfh7icb/G95./0E9V7Z0v9YiN21lUXR6aL0fMdVZWxe` .  
+
+Add the result  as .
+`$CONF['setup_password'] =  'password BLF-CRYPT'; ` .
+
+`vi /var/www/postfixadmin/config.local.php`  
+```  
+<?php  
+$CONF['configured'] = true;  
+$CONF['database_type'] = 'mysql';  
+$CONF['database_host'] = 'localhost';  
+$CONF['database_port'] = '3306';  
+$CONF['database_user'] = 'postfixadmin';  
+$CONF['database_password'] = 'D51mAB49!';  
+$CONF['database_name'] = 'postfixadmin';  
+$CONF['setup_password'] = '$2y$12$j/kUXXUKM.zfh7icb/G95./0E9V7Z0v9YiN21lUXR6aL0fMdVZWxe';  
+?>  
+```  
+Edit dovecot-sql.conf.ext  and change default_pass_scheme.  
+
+`vi /etc/dovecot/dovecot-sql.conf.ext`  
+```  
+driver = mysql  
+connect = host=localhost dbname=postfixadmin user=postfixadmin password=D51mAB49!  
+#  
+default_pass_scheme = DES-CRYPT  
+#  
+password_query = SELECT username AS user,password FROM mailbox WHERE username = '%u' AND active='1'  
+#  
+user_query = SELECT maildir, 2000 AS uid, 2000 AS gid FROM mailbox WHERE username = '%u' AND active='1'  
+#  
+iterate_query = SELECT username AS user FROM mailbox  
+```  
+
+## 8.1 August 8, 2025  
 The latest versions of Thunderbird and self-signed certificates are no longer possible.   
 The fault lies with the Thunderbird developers.  
 
