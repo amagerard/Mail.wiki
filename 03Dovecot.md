@@ -178,18 +178,41 @@ SASL Authentication between Postfix and Dovecot.
   #user = $default_internal_user  
 }  
 ```  
-Automatic creation of the trash.  
+Automatic creation folder.  
+
 `vi /etc/dovecot/conf.d/15-mailboxes.conf`  
-  
+
 To automatically create a folder, just add the following line in the mailbox section.  
 auto = create  
-Example:  
+  
 ```  
-mailbox Trash {  
-       auto = create  
-       special_use = \Trash  
-  }  
+namespace inbox {
+  # These mailboxes are widely used and could perhaps be created automatically:
+  mailbox Drafts {
+    auto = create
+    special_use = \Drafts
+  }
+  mailbox Junk {
+    special_use = \Junk
+  }
+  mailbox Trash {
+    auto = create
+    special_use = \Trash
+  }
+
+  # For \Sent mailboxes there are two widely used names. We'll mark both of
+  # them as \Sent. User typically deletes one of them if duplicates are created.
+  mailbox Sent {
+    auto = create
+    special_use = \Sent
+  }
+  mailbox "Sent Messages" {
+   auto = create
+   special_use = \Sent
+  }
+
 ```  
+ 
 Configuring SSL/TLS encryption.  
 `vi /etc/dovecot/conf.d/10-ssl.conf`  
 ```  
