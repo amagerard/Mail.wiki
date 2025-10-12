@@ -259,5 +259,5 @@ SMTP 587 STARTTLS , 465 TLS
 For Windows, you must install version 128 ESR of Thunderbird.  
 Then test sending and receiving emails with STARTTLS and TLS.  
 Then update Thunderbird.   
-[8.1 August 8, 2026 Thunderbird ](./08Troubleshooting)
+[8.2 August 8, 2026 Thunderbird ](./08Troubleshooting)
 
