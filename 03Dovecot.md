@@ -217,8 +217,8 @@ Restart postfix and dovecot.
 This test requires the installation of GnomeShell.  
 See [GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
 
-Install Geary with dnf or apt.
-Geary is available with Flatpack or Flathub.
+Install Geary with dnf or apt.  
+Geary is available with Flatpack or Flathub.  
 
 Create 2 local accounts on the server.  
 Name: `<Username>`  
