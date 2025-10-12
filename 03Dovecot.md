@@ -19,14 +19,15 @@ I need:
 /etc/ssl/certs/hermes.crt (to be created).  
 /etc/ssl/certs/CA.crt (already exists).  
 /etc/ssl/private/hermes.key (to be created).  
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create hermes.key and hermes.crt.  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create hermes-ecc.key and hermes-ecc.crt.  
 ```  
-openssl genrsa  -out /etc/ssl/private/hermes.key 4096  
-openssl req -new  -days 365 -key /etc/ssl/private/hermes.key -out /etc/ssl/certs/hermes.csr  
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/hermes.crt -in /etc/ssl/certs/hermes.csr  
+openssl ecparam -genkey -name prime256v1 -out /etc/ssl/private/hermes-ecc.key    
+openssl req -new  -days 365 -key /etc/ssl/private/hermes-ecc.key -out /etc/ssl/certs/hermes-ecc.csr  
+openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/hermes-ecc.crt -in /etc/ssl/certs/hermes-ecc.csr  
   
-chmod 400 /etc/ssl/private/hermes.key  
-chmod 400 /etc/ssl/certs/hermes.crt  
+chmod 400 /etc/ssl/private/hermes-ecc.key  
+chmod 400 /etc/ssl/certs/hermes-ecc.crt  
+chmod 400 /etc/ssl/certs/CA-ecc.crt 
   
 ```  
   
@@ -35,13 +36,13 @@ chmod 400 /etc/ssl/certs/hermes.crt
 `vi /etc/postfix/main.cf`  
 ```  
 #smtpd_tls_cert_file = /etc/pki/tls/certs/postfix.pem  
-smtpd_tls_cert_file = /etc/ssl/certs/hermes.crt  
+smtpd_tls_cert_file = /etc/ssl/certs/hermes-ecc.crt  
 #smtpd_tls_key_file = /etc/pki/tls/private/postfix.key  
-smtpd_tls_key_file = /etc/ssl/private/hermes.key  
+smtpd_tls_key_file = /etc/ssl/private/hermes-ecc.key  
 #smtp_tls_CApath = /etc/pki/tls/certs  
 smtp_tls_CApath = /etc/ssl/certs  
 #smtp_tls_CAfile = /etc/pki/tls/certs/ca-bundle.crt  
-smtp_tls_CAfile = /etc/ssl/certs/CA.crt  
+smtp_tls_CAfile = /etc/ssl/certs/CA-ecc.crt  
 ```  
 ## 3.4 Enable Postfix submission service.  
 Mail clients will be able to submit emails to the Postfix SMTP server.  
@@ -143,7 +144,7 @@ Edit the LMTP service definition.
 ```  
 service lmtp {  
  unix_listener /var/spool/postfix/private/dovecot-lmtp {  
-   mode = 0600  
+   mode = 0660  
    user = postfix  
    group = postfix  
   }  
@@ -168,7 +169,7 @@ SASL Authentication between Postfix and Dovecot.
 ```  
 # Postfix smtp-auth  
     unix_listener  /var/spool/postfix/private/auth  {  
-    mode = 0600  
+    mode = 0660  
     user = postfix  
     group = postfix  
     }  
@@ -195,9 +196,9 @@ Configuring SSL/TLS encryption.
 ssl = required  
 #ssl_cert = </etc/pki/dovecot/certs/dovecot.pem  
 #ssl_key = </etc/pki/dovecot/private/dovecot.pem  
-ssl_cert = </etc/pki/tls/certs/hermes.crt  
-ssl_key = </etc/pki/tls/private/hermes.key  
-ssl_ca = </etc/pki/tls/certs/CA.crt  
+ssl_cert = </etc/pki/tls/certs/hermes-ecc.crt  
+ssl_key = </etc/pki/tls/private/hermes-ecc.key  
+ssl_ca = </etc/pki/tls/certs/CA-ecc.crt  
 ssl_dh = </etc/dovecot/dh.pem  
 ssl_min_protocol = TLSv1.2  
 ssl_cipher_list = PROFILE=SYSTEM  
@@ -212,15 +213,28 @@ Restart postfix and dovecot.
 `systemctl restart postfix`  
 `systemctl restart dovecot`  
   
-## 3.5.4 Test emails with thunderbird.  
+## 3.5.4 Test emails with Geary.  
 This test requires the installation of GnomeShell.  
 See [GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
+
+Install Geary with dnf or apt.
+Geary is available with Flatpack or Flathub.
+
 Create 2 local accounts on the server.  
 Name: `<Username>`  
 Email address: `username@ol26modk.com`  
 Password : `<your password>`  
-Accept certificate for IMAP and SMTP.  
-Note: The first connection to SMTP requires a second connection.  
+
+You have to do some research on how to choose  STARTTLS and TLS.  
+The geary configuration is:
+`/home/<your username>/.config/geary/account_0[n]`  
+
 Do several tests with the 2 local accounts.  
-IMAP 143 TLS , 993 SSL  
-SMTP 587 TLS , 465 SSL  
+IMAP 143 STARTTLS , 993 TLS  
+SMTP 587 STARTTLS , 465 TLS  
+
+For Windows, you must install version 128 ESR of Thunderbird.
+Then test sending and receiving emails with STARTTLS and TLS.
+Then update Thunderbird. 
+[8.1 August 8, 2026 Thunderbird ](./08Troubleshooting)
+
