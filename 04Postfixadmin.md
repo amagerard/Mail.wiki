@@ -178,7 +178,6 @@ $CONF['database_password'] = 'D51mAB49!';
 $CONF['database_name'] = 'postfixadmin';  
 $CONF['encrypt'] = 'dovecot:BLF-CRYPT';  
 $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12";  
-$CONF["admin_email"] = "teacher <teacher@ol26modk.com>";  
 $CONF['configured'] = true;  
 $CONF['setup_password'] = '$2y$12$FaaL/8RkWOtz45YPj0Irqebkds2miG1.0YFdipASVQzmgvBCAKpX.';  
 ?>  
