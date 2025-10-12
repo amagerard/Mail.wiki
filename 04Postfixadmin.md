@@ -1,4 +1,5 @@
-
+  
+  
 [HOME](../../TemplateVM/wiki/home)  
 ### RedHat/Mail  
 |[1- Network](./01Network)|[2- Postfix](./02Postfix)|[3- Dovecot](./03Dovecot)|4- Postfixadmin|[5- PostfixMariaDB](./05PostfixMariaDB)|[6- DovecotMariaDB](./06DovecotMariaDB)|  
@@ -43,6 +44,12 @@ Reload privilege tables now? [Y/n] y
 Cleaning up...  
 All done!  
 ```  
+ Root password required.  
+`mariadb -u root -p mysql`  
+Enter.  
+`MariaDB [mysql]> alter user 'root'@'localhost' identified by 'X2m56db50!';`  
+`exit`  
+  
 ## 4.3 Php.  
 PHP installation from the remi repository.  
 `dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-9.5.rpm`  
@@ -51,7 +58,7 @@ PHP module flow reset.
 `dnf module reset php`  
 Enable PHP module stream: REMI-8.4.  
 `dnf module enable php:remi-8.4`  
-`dnf install -y php-fpm php-imap php-mbstring php-mysqlnd php-gd php-opcache php-json php-curl php-zip php-xml php-bz2 php-intl php-gmp php-pgsql`  
+`dnf install -y php-fpm php-imap php-mbstring php-mysqlnd php-gd php-opcache php-json php-curl php-zip php-xml php-bz2 php-intl php-gmp php-pgsql php-cli`  
 `systemctl enable --now php-fpm`  
   
 ## 4.4 Postfixadmin.  
@@ -88,24 +95,34 @@ Restart php-fpm and nginx services.
   
 Download Postfixadmin.  
 `https://github.com/postfixadmin/postfixadmin/`  
-Take the most recent version.  
-`https://github.com/postfixadmin/postfixadmin/archive/refs/tags/postfixadmin-3.3.15.tar.gz`  
-`wget -P /opt https://github.com/postfixadmin/postfixadmin/archive/refs/tags/postfixadmin-3.3.15.tar.gz`  
-`tar -xvf /opt/postfixadmin-3.3.15.tar.gz -C /var/www/`  
-`mv /var/www/postfixadmin-postfixadmin-3.3.15 /var/www/postfixadmin`  
+  
+`https://github.com/postfixadmin/postfixadmin/archive/refs/tags/postfixadmin-4.0.1.tar.gz`  
+`wget -P /opt https://github.com/postfixadmin/postfixadmin/archive/refs/tags/postfixadmin-4.0.1.tar.gz`  
+`tar -xvf /opt/postfixadmin-4.0.1.tar.gz -C /var/www/`  
+`mv /var/www/postfixadmin-postfixadmin-4.0.1 /var/www/postfixadmin`  
 `mkdir /var/www/postfixadmin/templates_c`  
 `chmod 775 /var/www/postfixadmin/templates_c`  
 `chown -R nginx:nginx /var/www/postfixadmin`  
+  
+Installing libraries  
+`cd /var/www/postfixadmin`  
+`chmod +x install.sh`  
+`./install.sh`  
+` chown -R nginx:nginx /var/www/postfixadmin`  
+  
 ### 4.4.2 Database.  
 Create the postfixadmin database and its administrator.  
 Example, the postfixadmin password is "D51mAB49!".  
 `mariadb -u root -p`  
 ```  
 MariaDB [(none)]> create database postfixadmin;  
-MariaDB [(none)]> grant all privileges on postfixadmin.* to 'postfixadmin'@'localhost' identified by 'D51mAB49\!';  
+MariaDB [(none)]> grant all privileges on postfixadmin.* to 'postfixadmin'@'localhost' identified by 'D51mAB49!';  
 MariaDB [(none)]> flush privileges;  
 MariaDB [(none)]>  exit  
 ```  
+Check password.  
+`mariadb -u postfixadmin  -p  postfixadmin`  
+  
 ### 4.4.3 Configuration.  
 `vi /var/www/postfixadmin/config.local.php`  
 ```  
@@ -119,30 +136,76 @@ $CONF['database_password'] = 'D51mAB49!';
 $CONF['database_name'] = 'postfixadmin';  
 $CONF['encrypt'] = 'dovecot:BLF-CRYPT';  
 $CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12";  
+$CONF['configured'] = true;  
 ?>  
 ```  
 `chown nginx:nginx /var/www/postfixadmin/config.local.php`  
   
+ SELinux.  
+ ```  
+semanage fcontext -a -t httpd_sys_content_t "/var/www/postfixadmin(/.*)?"  
+semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/postfixadmin/templates_c(/.*)?"  
+restorecon -R /var/www/postfixadmin  
+```  
+```  
+  semanage boolean -m --on httpd_can_network_connect_db  
+ ```  
+  
+Generate the setup superadmin password.  
+Example:  
+Ip mail server: 192.168.60.41.  
+Name server: mail.ol26modk.com.  
+Admin password: 641fqAB4d.  
+  
+`https://mail.ol26modk.com/setup.php`  
+Generate setup_password.  
+Setup password : 641fqAB4d  
+Setup Password : 641fqAB4d  
+```  
+$CONF['setup_password'] = '$2y$12$FaaL/8RkWOtz45YPj0Irqebkds2miG1.0YFdipASVQzmgvBCAKpX.';  
+```  
+Add this line in  `/var/www/postfixadmin/config.local.php`  
+  
+`vi /var/www/postfixadmin/config.local.php`  
+```  
+<?php  
+$CONF['configured'] = true;  
+$CONF['database_type'] = 'mysql';  
+$CONF['database_host'] = 'localhost';  
+$CONF['database_port'] = '3306';  
+$CONF['database_user'] = 'postfixadmin';  
+$CONF['database_password'] = 'D51mAB49!';  
+$CONF['database_name'] = 'postfixadmin';  
+$CONF['encrypt'] = 'dovecot:BLF-CRYPT';  
+$CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12";  
+$CONF["admin_email"] = "teacher <teacher@ol26modk.com>";  
+$CONF['configured'] = true;  
+$CONF['setup_password'] = '$2y$12$FaaL/8RkWOtz45YPj0Irqebkds2miG1.0YFdipASVQzmgvBCAKpX.';  
+?>  
+```  
+  
 ### 4.4.4 NGINX (SSL).  
 #### 4.4.4.1 Add nginx to dovecot group.  
-
+  
 `gpasswd -a nginx dovecot`  
   
 #### 4.4.4.2 Certificats.  
 Certificates are already created.  
 See [Dovecot - Create certificates](./03Dovecot) chapter 3.2  
 ```  
-/etc/ssl/certs/hermes.crt  
-/etc/ssl/private/hermes.key  
-/etc/ssl/certs/CA.crt  
+/etc/ssl/certs/hermes-ecc.crt  
+/etc/ssl/private/hermes-ecc.key  
+/etc/ssl/certs/CA-ecc.crt  
 ```  
 Add permission nginx.  
 ```  
-chmod 400 /etc/pki/tls/private/*  
-chmod 400 /etc/pki/tls/certs/*  
-setfacl  -m u:nginx:r  /etc/pki/tls/private/hermes.key  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/hermes.crt  
-setfacl  -m u:nginx:r  /etc/pki/tls/certs/CA.crt  
+chmod 400 /etc/pki/tls/private/hermes-ecc.key  
+chmod 400 /etc/pki/tls/certs/hermes-ecc.crt  
+chmod 400 /etc/pki/tls/certs/CA-ecc.crt  
+  
+setfacl  -m u:nginx:rx  /etc/pki/tls/private/hermes-ecc.key  
+setfacl  -m u:nginx:rx  /etc/pki/tls/certs/hermes-ecc.crt  
+setfacl  -m u:nginx:rx  /etc/pki/tls/certs/CA-ecc.crt  
 ```  
 #### 4.4.4.3 Configure nginx.  
   
@@ -249,8 +312,8 @@ server {
          root         /var/www/postfixadmin/public;  
          index  index.php index.html;  
 #  
-         ssl_certificate "/etc/ssl/certs/hermes.crt";  
-         ssl_certificate_key "/etc/ssl/private/hermes.key";  
+         ssl_certificate "/etc/ssl/certs/hermes-ecc.crt";  
+         ssl_certificate_key "/etc/ssl/private/hermes-ecc.key";  
          ssl_session_cache shared:SSL:1m;  
          ssl_session_timeout  10m;  
          ssl_ciphers PROFILE=SYSTEM;  
@@ -265,6 +328,7 @@ server {
         allow 127.0.0.1;  
         allow 192.168.20.0/24;  
         allow 192.168.80.0/24;  
+        allow 192.168.60.41; # Ip mail server  
         deny all;  
         }  
   
@@ -297,7 +361,7 @@ server {
 Create the link of the postfixadmin.conf file in the sites-enabled folder.  
 `ln -s /etc/nginx/sites-available/postfixadmin.conf /etc/nginx/sites-enabled/postfixadmin.conf`  
   
-`systemctl enable --now nginx`  
+`systemctl restart nginx`  
   
 ###  4.4.5 Url postfixadmin.  
 Reminder:  
@@ -306,67 +370,48 @@ IP : `192.168.60.41`
   
 With a web browser.  
 `https://mail.ol26modk.com/setup.php`  
-Example.Generate setup password: `641fqAB4d`  
+Example: superadmin password: `641fqAB4d`  
   
-The prompt asks you to enter a password and add  
-the result in `/var/www/postfixadmin/config.local.php`.  
-```  
-$CONF['setup_password'] = '$2y$10$cCSbuQYJPIBmEMblC.74buPSaQCoif1pEsryadbH3XArn7nEmD7La';  
-```  
-  
-`vi /var/www/postfixadmin/config.local.php`  
-```  
-<?php  
-$CONF['configured'] = true;  
-$CONF['database_type'] = 'mysql';  
-$CONF['database_host'] = 'localhost';  
-$CONF['database_port'] = '3306';  
-$CONF['database_user'] = 'postfixadmin';  
-$CONF['database_password'] = 'D51mAB49!';  
-$CONF['database_name'] = 'postfixadmin';  
-$CONF['encrypt'] = 'dovecot:BLF-CRYPT';  
-$CONF['dovecotpw'] = "/usr/bin/doveadm pw -r 12";  
-$CONF['setup_password'] = '$2y$10$cCSbuQYJPIBmEMblC.74buPSaQCoif1pEsryadbH3XArn7nEmD7La';  
-?>  
-```  
-Refresh web browser.  
-`https://mail.ol26modk.com/setup.php`  
-Example. Add SuperAdmin Account.  
+Login with setup_password  
 Setup password: `641fqAB4d`.  
+  
+Add Superadmin Account.  
+Setup password: `641fqAB4d`  
 Administrator: `<your username>@ol26modk.com` and  Password:`Animals26`.  
-Beware php-fpm default configuration is apache.  
-You need to change for nginx.  
-Go to chapter 4.4.6 Troubleshoots.  
+  
   
 Close web browser et reopen it with `https://mail.ol26modk.com`.  
 Login:`<your username>@ol26modk.com` and password :`Animals26`.  
   
-__If you do not have access to the web interface or you have doveadm errors__. 
-
-Generate the setup password from the command line.  
-`doveadm pw -s BLF-CRYPT -r 12`  
-Enter your password   `641fqAB4d`.  
-You get. 
-`{BLF-CRYPT}$2y$12$j/kUXXUKM.zfh7icb/G95./0E9V7Z0v9YiN21lUXR6aL0fMdVZWxe`  
-
+### 4.4.6 admin mail.  
+Choose an local user.  
+Example : teacher@ol26modk.com  
+This user will receive all messages from root.  
+`vi /etc/aliases`  
+```  
+# Person who should get root's mail  
+root:   teacher  
+```  
+For valid aliases.  
+`newaliases`  
+`systemctl restart posdtfix`  
+  
+Check:  
+`echo "test mail" |mail -s "Hello me again" root@localhost`  
+  
+Add the administrator's email address to config.local.php.  
+  
 `vi /var/www/postfixadmin/config.local.php`  
 ```  
-<?php  
-$CONF['configured'] = true;  
-$CONF['database_type'] = 'mysql';  
-$CONF['database_host'] = 'localhost';  
-$CONF['database_port'] = '3306';  
-$CONF['database_user'] = 'postfixadmin';  
-$CONF['database_password'] = 'D51mAB49!';  
-$CONF['database_name'] = 'postfixadmin';  
-$CONF['setup_password'] = '$2y$12$j/kUXXUKM.zfh7icb/G95./0E9V7Z0v9YiN21lUXR6aL0fMdVZWxe';  
-?>  
+$CONF["admin_email"] = "teacher <teacher@ol26modk.com>";  
 ```  
-Refresh web browser.  
-`https://mail.ol26modk.com/setup.php`  
-Example. Add SuperAdmin Account.  
-Setup password: `641fqAB4d`.  
-Administrator: `<your username>@ol26modk.com` and  Password:`Animals26`.  
-Close web browser et reopen it with `https://mail.ol26modk.com`.  
-Login:`<your username>@ol26modk.com` and password :`Animals26`.  
-
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
