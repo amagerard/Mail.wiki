@@ -242,6 +242,7 @@ See [GnomeShell](../../TemplateVM/wiki/10GnomeShell).
 
 Install Geary with dnf or apt.  
 Geary is available with Flatpack or Flathub.  
+`https://flathub.org/en/apps/org.gnome.Geary`  
 
 Create 2 local accounts on the server.  
 Name: `<Username>`  
