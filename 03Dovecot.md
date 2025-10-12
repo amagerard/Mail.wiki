@@ -226,15 +226,15 @@ Email address: `username@ol26modk.com`
 Password : `<your password>`  
 
 You have to do some research on how to choose  STARTTLS and TLS.  
-The geary configuration is:
+The geary configuration is:  
 `/home/<your username>/.config/geary/account_0[n]`  
 
 Do several tests with the 2 local accounts.  
 IMAP 143 STARTTLS , 993 TLS  
 SMTP 587 STARTTLS , 465 TLS  
 
-For Windows, you must install version 128 ESR of Thunderbird.
-Then test sending and receiving emails with STARTTLS and TLS.
-Then update Thunderbird. 
+For Windows, you must install version 128 ESR of Thunderbird.  
+Then test sending and receiving emails with STARTTLS and TLS.  
+Then update Thunderbird.   
 [8.1 August 8, 2026 Thunderbird ](./08Troubleshooting)
 
