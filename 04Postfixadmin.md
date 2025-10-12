@@ -104,7 +104,7 @@ Download Postfixadmin.
 `chmod 775 /var/www/postfixadmin/templates_c`  
 `chown -R nginx:nginx /var/www/postfixadmin`  
   
-Installing libraries  
+Installing libraries.  
 `cd /var/www/postfixadmin`  
 `chmod +x install.sh`  
 `./install.sh`  
