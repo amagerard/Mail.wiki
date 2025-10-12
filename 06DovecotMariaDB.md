@@ -44,7 +44,7 @@ iterate_query = SELECT username AS user FROM mailbox
   
 ## 6.4 Test  
 Create 2 mail accounts from postfixadmin.  
-Use Thunderbird and add the 2 email accounts.  
+Use Geary (` https://flathub.org/en/apps/org.gnome.Geary`) and add the 2 email accounts.  
 Send and receive messages between the 2 email accounts.  
 IMAP 143 TLS , 993 SSL  
 SMTP 587 TLS , 465 SSL  
