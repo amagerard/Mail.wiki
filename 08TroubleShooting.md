@@ -9,6 +9,8 @@
 Postfixadmin 4.0.1 requires composer libraries.  
 The developer created an install.sh script to simplify the installation.  
 Certificates are SSL ECC.  
+I will no longer be updating to future versions of RedHat 9.  
+It will be RedHat 10.  
 
 ## 8.2 August 8, 2025  
 The latest versions of Thunderbird and self-signed certificates are no longer possible.   
