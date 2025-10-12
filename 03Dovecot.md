@@ -16,10 +16,10 @@ The ports used are: 143(TLS) , 993 (SSL).
   
 ## 3.2 Create certificates.  
 I need:  
-/etc/ssl/certs/hermes.crt (to be created).  
-/etc/ssl/certs/CA.crt (already exists).  
-/etc/ssl/private/hermes.key (to be created).  
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create hermes-ecc.key and hermes-ecc.crt.  
+/etc/ssl/certs/hermes-ecc.crt (to be created).  
+/etc/ssl/certs/CA-ecc.crt (already exists).  
+/etc/ssl/private/hermes-ecc.key (to be created).  
+Repeat the [TemplateVM/certificate chapter 6.3.2](../../TemplateVM/wiki/06Certificates) procedure to create hermes-ecc.key and hermes-ecc.crt.  
 ```  
 openssl ecparam -genkey -name prime256v1 -out /etc/ssl/private/hermes-ecc.key    
 openssl req -new  -days 365 -key /etc/ssl/private/hermes-ecc.key -out /etc/ssl/certs/hermes-ecc.csr  
