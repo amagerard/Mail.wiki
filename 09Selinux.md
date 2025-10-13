@@ -27,7 +27,7 @@ Stop services.
 `systemctl stop  postfix`  
 `systemctl stop  dovecot`  
   
- ## 9.2 manage selinux.  
+ ## 9.2 Manage selinux.  
   
 You need 2 consoles as root.
   
