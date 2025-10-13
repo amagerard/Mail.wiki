@@ -105,8 +105,8 @@ restart your server.
   
 ## 9.5 Selinux garbage files.  
 
-It's a good idea to create a folder in your user home page and navigate to it.  
-The ausearch commands generate my-xxx.pp or my-xxx.te files, or some other extension.    
+It's a good idea to create a folder in your user home and locate to it.  
+The ausearch commands generate my-xxx.pp or my-xxx.te files, or some other extensions.    
 This will make it easier to delete them.   
 
 Otherwise to find these files.  
