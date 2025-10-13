@@ -22,6 +22,3 @@ Remove GnomeShell.
   
 Remove Firewalld.  
 `dnf remove firewalld`  
-  
-Reinstall the missing packages.  
-`dnf install setroubleshoot setools-console wget `  
