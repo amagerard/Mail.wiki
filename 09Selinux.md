@@ -105,9 +105,14 @@ restart your server.
   
 ## 9.5 Selinux garbage files.  
 Selinux creates files that start with `my-<..> .pp`.  
-I didn't find the reason why and whose fault it is.  
 I delete all these files.  
 `cd /`  
+
+`find . -name my-"*"`  
+
+Only delete files ending with pp or te.  
+It is possible that there are other extensions with 2 letters.  
+
 `find . -name my-"*".pp -exec rm {} \;`  
   
   
