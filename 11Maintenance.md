@@ -4,7 +4,7 @@
 |:---|:---|:---|:---|:---|:---|  
 |[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|11- Maintenance| |  
   
-# 11. Backup.  
+# 11. Maintenance.  
  
  ## 11.1 Database.  
  
