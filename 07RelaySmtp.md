@@ -17,10 +17,10 @@ It is to send emails to the outside.
 Be careful if a line already exists.  
 ```  
 # auto certificates signed not issued by a certification authority  
-smtpd_tls_cert_file = /etc/ssl/certs/hermes.crt  
-smtpd_tls_key_file = /etc/ssl/private/hermes.key  
+smtpd_tls_cert_file = /etc/ssl/certs/hermes-ecc.crt  
+smtpd_tls_key_file = /etc/ssl/private/hermes-ecc.key  
 smtp_tls_CApath = /etc/ssl/certs  
-smtp tls_CAfile = /etc/ssl/certs/CA.crt  
+smtp tls_CAfile = /etc/ssl/certs/CA-ecc.crt  
 ```  
 `vi /etc/postfix/main.cf`  
 To be added at the end of your file.  
