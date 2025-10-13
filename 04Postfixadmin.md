@@ -393,7 +393,7 @@ root:   teacher
 ```  
 For valid aliases.  
 `newaliases`  
-`systemctl restart posdtfix`  
+`systemctl restart postfix`  
   
 Check:  
 `echo "test mail" |mail -s "Hello me again" root@localhost`  
