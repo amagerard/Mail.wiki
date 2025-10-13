@@ -41,7 +41,7 @@ or
 Open the second console as root.  
 You launch the selinux commands.  
    
-## 9.3 Troubleshooting alerts(2).  
+## 9.3 Troubleshooting alerts.  
 The log shows selinux errors and offers solution(s).  
 `systemctl start  <service>`  
 `systemctl status <service>`  
