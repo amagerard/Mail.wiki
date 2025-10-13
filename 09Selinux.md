@@ -27,18 +27,20 @@ Stop services.
 `systemctl stop  postfix`  
 `systemctl stop  dovecot`  
   
- ## 9.2 Troubleshooting alerts.  
+ ## 9.2 manage selinux.  
   
-Open a console as root.  
+You need 2 consoles as root.
+  
+Open the first console as root.  
 `journalctl -f`  
 or  
 `journalctl -t setroubleshoot`  
 or  
 `journalctl | grep ausearch`  
   
-  
-Open another console as root.  
-  
+Open the second console as root.  
+You launch the selinux commands.  
+   
 ## 9.3 Troubleshooting alerts(2).  
 The log shows selinux errors and offers solution(s).  
 `systemctl start  <service>`  
