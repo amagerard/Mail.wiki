@@ -9,7 +9,7 @@
  ## 11.1 Database.  
  
  Save the postfixadmin database.  
-`mariadb-dump -u root  -p powerdns   > backup_postfixadmin.sql`  
+`mariadb-dump -u root  -p postfixadmin   > backup_postfixadmin.sql`  
 
 Save only data.  
 `mariadb-dump -u root -p  --no-create-db --no-create-info postfixadmin  > backup_postfixadmin_data.sql`  
