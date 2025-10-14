@@ -15,10 +15,11 @@ Check that setroubleshoot is present.
 If not present, it will have to be installed.  
 `dnf install setroubleshoot setools-console`  
   
- selinux is permissive.  
+ Selinux is enforcing.  
+`setenforce  1`  
 `getenforce`  
 ```  
-Permissive  
+enforcing  
 ```  
 Stop services.  
 `systemctl stop  nginx`  
@@ -26,6 +27,10 @@ Stop services.
 `systemctl stop  php-fpm`  
 `systemctl stop  postfix`  
 `systemctl stop  dovecot`  
+
+Clean journalctl.  
+`journalctl --user --flush --rotate --vacuum-time=1s`  
+`journalctl --flush --rotate --vacuum-time=1s`  
   
  ## 9.2 Manage selinux.  
   
@@ -70,6 +75,12 @@ Type the answer.
 `semodule -i my-phpfpm.pp`  
   
 Restart the service as many times until you no longer have selinux alert messages.  
+
+Redo a clean journal.  
+`journalctl --user --flush --rotate --vacuum-time=1s`  
+`journalctl --flush --rotate --vacuum-time=1s`  
+  
+Repeat for the next service.  
   
   
 After fixing all selinux alerts.  
