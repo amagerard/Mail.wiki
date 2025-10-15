@@ -10,7 +10,7 @@ It is to send emails to the outside.
   
 __Warnings__ :  
   
-The Redhat 10 Postfix version offers lmdb by default instead of hash to generate the smarthost_passwd and generic_host.lmdb files.  
+The Redhat 10 Postfix version offers lmdb by default instead of hash to generate the smarthost_passwd and generic_host  lmdb  files.  
 The problem is that it's possible to read the password with the lmdb files.  
 For now, and based on the forums, I haven't found any solutions.  
   
