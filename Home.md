@@ -1,9 +1,8 @@
-Postfix is the email transfer agent (MTA).    
-Dovecot The Secure IMAP server.    
-Postfixadmin, an open source, web based interface for managing domains/mailboxes/aliases.     
-
-[Home](../../TemplateVM/wiki/home)  
-### RedHat9/Mail  
-|[1- Network](./01Network)|[2- Postfix](./02Postfix)|[3- Dovecot](./03Dovecot)|[4- Postfixadmin](./04Postfixadmin)|[5- PostfixMariaDB](./05PostfixMariaDB)|[6- DovecotMariaDB](./06DovecotMariaDB)|  
-|:---|:---|:---|:---|:---|:---|  
-|[7- RelaySmtp](./07RelaySmtp)|[8- Troubleshoot](./08Troubleshooting)| [9- Selinux](./09Selinux)|[10- GnomeShell](./10GnomeShell)|[11- Maintenance](./11Maintenance)| |   
+Postfix is the email transfer agent (MTA).  
+Dovecot The Secure IMAP server.  
+Postfixadmin, an open source, web based interface for managing domains/mailboxes/aliases.  
+  
+[Almalinux](../../TemplateVM/wiki/home)  
+### RedHat/Mail  
+|[RedHat 10](./../../Mail/wiki/101Network)|[RedHat 9](./../../Mail/wiki/01Network)|  
+|:---|:---|:---|  
