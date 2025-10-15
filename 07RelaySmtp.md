@@ -63,7 +63,7 @@ From an email account that you have created.
 Send an e-mail to an e-mail address from another domain  
 known to the Internet.  
   
-Please reinstall  cyrus-sasl-plain  if you uninstall gnome.  
+If this doesn't work,please check if cyrus-sasl-plain is  installed.  
   
   
   
