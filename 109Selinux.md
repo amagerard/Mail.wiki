@@ -129,7 +129,7 @@ Otherwise to find these files.
 `find . -name my-"*"`  
   
 Only delete files ending with pp or te.  
-It is possible that there are other extensions with 2 letters.  
+It is possible there are other extensions with 2 letters.  
   
 `find . -name my-"*".pp -exec rm {} \;`  
   
