@@ -37,7 +37,7 @@ You can edit the cert_override.txt file.
 
 The cert_override.txt file is located in the Thunderbird email home folder.  
 For Linux, the Thunderbird home folder is a hidden folder in the user's home folder.  
-`cd /home/<your user>/.thunderbird` 
+`cd /home/<your user>/.thunderbird`   
 `find . -name cert_override.txt`  
 
 It is clearly written that you should not edit cert_override.txt.  
