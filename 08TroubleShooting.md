@@ -28,7 +28,7 @@ Upgrade to the latest version of Thunderbird.
 Add another email account.  
 
 For Macs.  
-You can retrieve the cert_override.txt file  
+You can retrieve the cert_override.txt file.  
 located in the Windows user's Thunderbird profile.  
 Then copy and paste this file into the Mac user's profile.  
 
