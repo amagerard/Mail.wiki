@@ -32,15 +32,29 @@ You can retrieve the cert_override.txt file
 located in the Windows user's Thunderbird profile.  
 Then copy and paste this file into the Mac user's profile.  
 
+For the first time adding a mail account, Thunderbird only allows Imap for the self-signed certificate.  
+You can edit the cert_override.txt file. 
 
-You can edit the cert_override.txt file  
-because, in their great generosity, the Thunderbird developer has allowed us to configure imap.  
+The cert_override.txt file is located in the Thunderbird email home folder.  
+For Linux, the Thunderbird home folder is a hidden folder in the user's home folder.  
+`cd /home/<your user>/.thunderbird` 
+`find . -name cert_override.txt`  
+
 It is clearly written that you should not edit cert_override.txt.  
 But it is possible with the vi editor.  
 Use the `yy` and `p` commands to copy and paste the lines to be added.  
 Replace imap with smtp and the ports.  
 Use the `:set list` command to check for hidden characters.  
-And save to finish.  
+`vi cert_override.txt`  
+```  
+# PSM Certificate Override Settings file
+# This is a generated file!  Do not edit.
+imap.ol26modk.com:143:  OID.2.16.840.1.101.3.4.2.1      12:6F:2D:6C:A6:D0:20:96:61:1D:41:F4:A7:33:21:BB:19:BA:22:4E:6A:5C:28:04:71:01:F2:6E:A2:B0:61:0A 
+imap.ol26modk.com:993:  OID.2.16.840.1.101.3.4.2.1      12:6F:2D:6C:A6:D0:20:96:61:1D:41:F4:A7:33:21:BB:19:BA:22:4E:6A:5C:28:04:71:01:F2:6E:A2:B0:61:0A
+smtp.ol26modk.com:587:  OID.2.16.840.1.101.3.4.2.1      12:6F:2D:6C:A6:D0:20:96:61:1D:41:F4:A7:33:21:BB:19:BA:22:4E:6A:5C:28:04:71:01:F2:6E:A2:B0:61:0A
+smtp.ol26modk.com:465:  OID.2.16.840.1.101.3.4.2.1      12:6F:2D:6C:A6:D0:20:96:61:1D:41:F4:A7:33:21:BB:19:BA:22:4E:6A:5C:28:04:71:01:F2:6E:A2:B0:61:0A
+```  
+
 
 ## 8.3 New installation with RedHat 9.5. 
 January 29, 2025. 
