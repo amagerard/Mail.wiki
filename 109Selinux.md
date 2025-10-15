@@ -6,7 +6,7 @@
   
 # 9. Selinux.  
   
-See  [TemplateVM-selinux](../../TemplateVM/wiki/04Selinux).  
+See  [TemplateVM-selinux](../../TemplateVM/wiki/104Selinux).  
   
 ## 9.1 Selinux Enforcing.  
 Check that setroubleshoot is present.  
