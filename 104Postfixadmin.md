@@ -10,7 +10,7 @@ Postfixadmin allows you to create virtual accounts independently of local accoun
 These virtual accounts are created from a mysql database (MariaDB).  
   
 ## 4.2 MariaDB.  
-²  
+  
 Mariadb update added to the repositories.  
 `curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
   
