@@ -326,7 +326,6 @@ server {
          listen       443 ssl;  
          http2 on;  
 #        listen       [::]:443 ssl;  
-         http2  on;  
          server_name  _;  
          root         /var/www/postfixadmin/public;  
          index  index.php index.html;  
