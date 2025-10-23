@@ -5,6 +5,14 @@
 |[7- RelaySmtp](./107RelaySmtp)|8- Troubleshoot| [9- Selinux](./109Selinux)|[10- GnomeShell](./100GnomeShell)|[11- Maintenance](./110Maintenance)||  
   
 # 8. Troubleshooting.  
+
+## 8.20 Create accounts with Thunderbird.  
+Thunderbird now offers us by default to Create accounts in the new Account Hub.  
+Account hub  is experimental.  
+Go to my Thunderbird configuration settings.  
+Then General.  
+and uncheck this box  (Create accounts in the new Account Hub).  
+
 ## 8.1 October 12,2025.  
 Postfixadmin 4.0.1 requires composer libraries.  
 The developer created an install.sh script to simplify the installation.  
@@ -54,6 +62,13 @@ imap.ol26modk.com:993:  OID.2.16.840.1.101.3.4.2.1      12:6F:2D:6C:A6:D0:20:96:
 smtp.ol26modk.com:587:  OID.2.16.840.1.101.3.4.2.1      12:6F:2D:6C:A6:D0:20:96:61:1D:41:F4:A7:33:21:BB:19:BA:22:4E:6A:5C:28:04:71:01:F2:6E:A2:B0:61:0A  
 smtp.ol26modk.com:465:  OID.2.16.840.1.101.3.4.2.1      12:6F:2D:6C:A6:D0:20:96:61:1D:41:F4:A7:33:21:BB:19:BA:22:4E:6A:5C:28:04:71:01:F2:6E:A2:B0:61:0A  
 ```  
+ 
+  
+
+
+
+
+
   
   
   
