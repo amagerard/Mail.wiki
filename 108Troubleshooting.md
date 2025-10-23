@@ -6,21 +6,23 @@
   
 # 8. Troubleshooting.  
 
-## 8.20 Create accounts with Thunderbird.  
-Thunderbird now offers us by default to Create accounts in the new Account Hub.  
+## 8.10 Create accounts with Thunderbird.  
+October 23,2025.  
+
+Thunderbird now offers us by default to create accounts in the new Account Hub.  
 Account hub  is experimental.  
-Go to my Thunderbird configuration settings.  
-Then General.  
+Go to Thunderbird configuration settings.  
+Then General,  
 and uncheck this box  (Create accounts in the new Account Hub).  
 
-## 8.1 October 12,2025.  
+## 8.9 October 12,2025.  
 Postfixadmin 4.0.1 requires composer libraries.  
 The developer created an install.sh script to simplify the installation.  
 Certificates are SSL ECC.  
 I will no longer be updating to future versions of RedHat 9.  
 It will be RedHat 10.  
   
-## 8.2 August 8, 2025  
+## 8.8 August 8, 2025  
 The latest versions of Thunderbird and self-signed certificates are no longer possible.  
 The fault lies with the Thunderbird developers.  
   
@@ -64,19 +66,11 @@ smtp.ol26modk.com:465:  OID.2.16.840.1.101.3.4.2.1      12:6F:2D:6C:A6:D0:20:96:
 ```  
  
   
-
-
-
-
-
-  
-  
-  
-## 8.3 New installation with RedHat 9.5.  
+## 8.7 New installation with RedHat 9.5.  
 January 29, 2025.  
 I did a clean install again.  
   
-## 8.4 Updated `php-fpm-8.3.11-1` August 28, 2024  
+## 8.6 Updated `php-fpm-8.3.11-1` August 28, 2024  
 -  You have after open session.  
 ```  
 Invalid token (session timeout; refresh the page and try again?)  
@@ -102,8 +96,8 @@ This is no longer possible.
 This may be a bug in IOS 15.6 and also is IOS 18.  
 The mail configuration on IOS 18 will be done in the apps.  
   
-## 8.6 Update april 25,2024.  
-### 8.6.1. Update MariaDB.  
+## 8.5 Update april 25,2024.  
+### 8.5.1. Update MariaDB.  
 ` vi /etc/yum.repos.d/mariadb.repo`  
 Change baseurl 11.X  by the latest version MariaDB.  
 `dnf update`  
@@ -112,7 +106,7 @@ Answer "no".
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
 `mariadb-upgrade -u root -p`  
-### 8.6.2. Remove all old kernel`  
+### 8.5.2. Remove all old kernel`  
 Find your kernel.  
 `uname -a `  
 See free space.  
@@ -124,12 +118,12 @@ Remove old kernel.
 ` dnf remove kernel-core-XX`  
 Now see free space.  
 `df /boot`  
-### 8.6.3 All update.  
+### 8.5.3 All update.  
 `dnf update`  
 Answer "yes".  
 `reboot`  
   
-## 8.7 Update december 18,2023.  
+## 8.4 Update december 18,2023.  
 ```  
 vi /etc/crontab  
 delete # at the line @reboot root setenforce 0  
@@ -167,7 +161,7 @@ systemctl status dovecot
 reboot  
 # all is well  
 ```  
-## 8.8 Service Postfix.  
+## 8.3 Service Postfix.  
 #### Bug resolved with version postfix-3.5.9-24.el9.x86_64 (2024-03-31).  
 `systemctl status postfix`  
 The postfix service status displays this message.  
@@ -188,10 +182,10 @@ ExecStartPre=-/usr/sbin/restorecon -R /var/spool/postfix/pid/master.pid
 `systemctl status postfix`  
 `reboot` and recheck postfix status.  
   
-## 8.9 Automatic restart.  
+## 8.2 Automatic restart.  
 If for some reason the dovecot or postfix services would be stopped.  
   
-### 8.9.1 dovecot.  
+### 8.2.1 dovecot.  
 `mkdir -p /etc/systemd/system/dovecot.service.d`  
 `vi /etc/systemd/system/dovecot.service.d/custom.conf`  
 ```vim  
@@ -206,7 +200,7 @@ wait 5 s.
 `systemctl status dovecot`  
   
   
-### 8.9.2 Postfix.  
+### 8.2.2 Postfix.  
 `mkdir -p /etc/systemd/system/postfix.service.d`  
 `vi /etc/systemd/system/postfix.service.d/custom.conf`  
 ```vim  
@@ -219,7 +213,7 @@ RestartSec=5s
 test: `pkill master`  
 wait 5 s.  
 `systemctl status postfix`  
-### 8.10 Command list.  
+### 8.1 Command list.  
 - Purge all queues.  
 `postsuper -d ALL`  
 - Queues list.  
