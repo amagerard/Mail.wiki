@@ -74,7 +74,7 @@ This file is consulted before Internet access.
 `vi /etc/hosts`  
 ```  
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
-192.168.60.41  hermes.ol26modk.com   mail.ol26modk.com hermes  
+192.168.60.41  hermes.ol26modk.com  mail.ol26modk.com imap.ol26modk.com smtp.ol26modk.com  hermes mail imap smtp   
 ```  
 `vi /etc/sysconfig/network`  
 ```  
