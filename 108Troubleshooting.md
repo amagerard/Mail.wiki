@@ -7,7 +7,7 @@
 # 8. Troubleshooting.  
 ## 8.11 Add an email account with iPhone.  
 
-If your DNS server is a __Samba AD server__,  
+If your _DNS server_ is a __Samba AD server__,  
 you must follow this procedure carefully.  
 
 Example:  
