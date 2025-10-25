@@ -5,6 +5,93 @@
 |[7- RelaySmtp](./107RelaySmtp)|8- Troubleshoot| [9- Selinux](./109Selinux)|[10- GnomeShell](./100GnomeShell)|[11- Maintenance](./110Maintenance)||  
   
 # 8. Troubleshooting.  
+## 8.11 Add an email account with iPhone.  
+
+If your DNS server is a __Samba AD server__,  
+you must follow this procedure carefully.  
+
+Example:  
+User: `Jean Labevu`  
+Email address: `jean.labevu@ol24modk.lan`  
+IMAP server: `imap.ol24modk.lan`  
+SMTP server: `smtp.ol24modk.lan`  
+
+Go to the configuration settings.  
+Settings.   
+APPS.  
+Mail.  
+Add an account.  
+Choose one from the list.  
+Add another account.  
+Mail account.  
+Name: `Jean Labevu`  
+Address: `jean.labevu@ol24modk.lan`  
+Password: __You have chosen wrong password.__  
+Description: `Jean Labevu`  
+  
+Receiving Server  
+Hostname: `imap.ol24modk.lan`  
+Username: `jean.labevu@ol24modk.lan`  
+Password: Do not change it.  
+  
+Sending Server  
+Hostname: `smtp.ol24modk.lan`  
+Username: `jean.labevu@ol24modk.lan`  
+Password: Enter the correct password.  
+  
+Next  
+  
+Wait a moment.  
+You have the following message:  
+Connection not possible without SSL.  
+Reply: Yes.  
+The message says the password is incorrect: OK.  
+  
+Next.  
+ 
+Save.  
+
+Save.  
+  
+Quit Apps.  
+  
+Open Mail.  
+Mail asks you to enter the correct password. 
+Enter the correct password.  
+OK.  
+Your user has received their messages.  
+  
+Quit Mail.  
+  
+Go to the configuration settings.  
+Settings.  
+Go to Apps.  
+Go to Mail.  
+Go to your user's account settings.  
+Outgoing Server.  
+Click on SMTP.  
+Click on smtp.ol24modk.lan.  
+Check Use SSL.  
+OK.  
+Either you get a message because your certificate is invalid.  
+In this case, continue.  
+Or there is nothing, in which case it's OK to quit APPS.  
+  
+Go to Mail.  
+You may or may not get the message that your certificate is invalid.  
+You will need to select "trust."  
+  
+Try sending an email to yourself.  
+Everything should be fine.  
+  
+If you return to your user's IMAP configuration settings,   
+the port is 143 and it's not SSL.  
+But in reality, IMAP is STARTTLS.  
+  
+If you change to SSL, the port will change to 993, or if you force the port to 143,   
+you'll have to repeat the entire procedure.  
+  
+For your information, the mail server does not accept unsecured connections.  
 
 ## 8.10 Create accounts with Thunderbird.  
 October 23,2025.  
