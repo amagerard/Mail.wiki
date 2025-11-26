@@ -19,7 +19,7 @@ Restore the postfixadmin database.
 `mariadb -u root -p postfixadmin < backup_postfixadmin.sql`  
   
 Restore only date.  
-`mariadb -u root -ppostfixadmin < backup_postfixadmin_data.sql`  
+`mariadb -u root -p postfixadmin < backup_postfixadmin_data.sql`  
   
 Change password.  
 `mariadb -u root -p mysql`  
