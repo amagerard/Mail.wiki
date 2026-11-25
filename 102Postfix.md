@@ -1,3 +1,4 @@
+  
 [HOME](../../TemplateVM/wiki/home)  
 ### RedHat10/Mail  
 |[1- Network](./101Network)|2- Postfix|[3- Dovecot](./103Dovecot)|[4- Postfixadmin](./104Postfixadmin)|[5- PostfixMariaDB](./105PostfixMariaDB)|[6- DovecotMariaDB](./106DovecotMariaDB)|  
@@ -9,7 +10,7 @@
 Postfix is the smtp server.  
 It allows you to send emails.  
 SMTP ports are:  
-25 (no encryption), 587 (TLS), 465 (SSL).  
+587 (TLS), 465 (SSL).  
 The procedure resumes the installation of a Xiao Guoan mail server.  
 Source : `https://www.linuxbabe.com/mail-server/postfixadmin-ubuntu`  
 Xiao Guoan gives more detailed information.  
@@ -55,4 +56,5 @@ mydestination = ol26modk.com, $myhostname, localhost.$mydomain, localhost
 mail --> you have an email.  
 ls -l /var/mail/`<username>`  ->  you should see see folder `<username>`.  
 more `/var/mail/<username>`  
+  
   
