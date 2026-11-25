@@ -67,7 +67,7 @@ From an email account that you have created.
 Send an e-mail to an e-mail address from another domain  
 known to the Internet.  
   
-If this doesn't work,please check if cyrus-sasl-plain is  installed.  
+If this doesn't work,please check if `cyrus-sasl-plain` is  installed.  
   
   
   
