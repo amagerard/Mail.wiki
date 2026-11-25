@@ -1,3 +1,4 @@
+  
 [HOME](../../TemplateVM/wiki/home)  
 ### RedHat10/Mail  
 |[1- Network](./101Network)|[2- Postfix](./102Postfix)|[3- Dovecot](./103Dovecot)|4- Postfixadmin|[5- PostfixMariaDB](./105PostfixMariaDB)|[6- DovecotMariaDB](./106DovecotMariaDB)|  
@@ -11,34 +12,20 @@ These virtual accounts are created from a mysql database (MariaDB).
   
 ## 4.2 MariaDB.  
   
+It is the version MariaDB 12.3.4  
+Preferably choose the LTS versions of MariaDB.  
 Mariadb update added to the repositories.  
-`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash`  
   
-The mariadb-masxcale url is out of service.  
-Put enabled = 0 .  
-`vi /etc/yum.repos.d/mariadb.repo`  
-```  
-[mariadb-maxscale]  
-# To use the latest stable release of MaxScale, use "latest" as the version  
-# To use the latest beta (or stable if no current beta) release of MaxScale, use "beta" as the version  
-name = MariaDB MaxScale  
-baseurl = https://dlm.mariadb.com/repo/maxscale/latest/yum/rhel/10/x86_64  
-gpgkey = file:///etc/pki/rpm-gpg/MariaDB-MaxScale-GPG-KEY  
-gpgcheck = 1  
-enabled = 0  
-```  
+`curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup |  bash -s  -- --mariadb-server-version=12.3`  
+  
   
 `dnf update`  
 `dnf install MariaDB-server`  
 `systemctl enable --now mariadb`  
   
   
-It is the version MariaDB 12.0.2.  
-The mysql command is replaced by mariadb.  
-If you want to use the MySQL command, you must install MariaDB-client-compat.  
-  
 Secure mariadb.  
-Example, the root password is X2m56AB50!.  
+Example, the root password is `X2m56AB50!`.  
 `mariadb-secure-installation`  
 ```  
 Enter current password for root (enter for none):  
@@ -71,28 +58,40 @@ Enter.
   
 ## 4.3 Php.  
 PHP installation from the remi repository.  
-`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-10.0.rpm`  
-Choose php version 8.  
+`dnf install http://fr2.rpmfind.net/linux/remi/enterprise/remi-release-10.2.rpm`  
+`dnf update`  
+Choose php version 8.6  
 PHP module flow reset.  
 `dnf module reset php`  
-Enable PHP module stream: REMI-8.4.  
-`dnf module enable php:remi-8.4`  
-`dnf install -y php-fpm php-imap php-mbstring php-mysqlnd php-gd php-opcache php-json php-curl php-zip php-xml php-bz2 php-intl php-gmp php-pgsql php-cli `  
+Enable PHP module stream: REMI-8.6.  
+`dnf module enable php:remi-8.6`  
+`dnf install -y php-fpm php-mbstring php-mysqlnd php-gd php-opcache php-json php-curl php-zip php-xml php-bz2 php-intl php-gmp php-pgsql php-cli `  
 `systemctl enable --now php-fpm`  
   
 ## 4.4 Postfixadmin.  
+__Warning__.  
+As of November 24, 2026, this tutorial is valid for PostfixAdmin version 4.0.7 and Red Hat 10.3.  
+However, there is no guarantee that it will work for future versions of PostfixAdmin.  
+  
 ### 4.4.1 Installation.  
+Change root PATH.  
+`vi /root/.bashrc`  
+```  
+export PATH=$PATH:"/usr/local/bin:/usr/local/sbin"  
+```  
+Log out of the root session.  
+log in to the root session.  
+  
 Installation nginx.  
 `dnf install nginx`  
-Delete IPv6 .  
+Delete IPv6 and change root .  
 `vi /etc/nginx/nginx.conf`  
 ```  
   listen 80;  
   # listen       [::]:80;  
-  
+   root       /var/www/postfixadmin/public;  
 ```  
 `systemctl enable --now   nginx`  
-`systemctl status nginx`  
   
 Change apache group by nginx.  
 `cd /var/lib/php`  
@@ -114,14 +113,23 @@ Restart php-fpm and nginx services.
   
 Download Postfixadmin.  
 `https://github.com/postfixadmin/postfixadmin/`  
+The version is Postfixadmin v4.0.7.  
   
-`https://github.com/postfixadmin/postfixadmin/archive/refs/tags/postfixadmin-4.0.1.tar.gz`  
-`wget -P /opt https://github.com/postfixadmin/postfixadmin/archive/refs/tags/postfixadmin-4.0.1.tar.gz`  
-`tar -xvf /opt/postfixadmin-4.0.1.tar.gz -C /var/www/`  
-`mv /var/www/postfixadmin-postfixadmin-4.0.1 /var/www/postfixadmin`  
+`wget -P /opt https://github.com/postfixadmin/postfixadmin/archive/refs/tags/v4.0.7.tar.gz`  
+`tar -xvf /opt/v4.0.7.tar.gz -C /var/www/`  
+`mv /var/www/postfixadmin-4.0.7 /var/www/postfixadmin`  
 `mkdir /var/www/postfixadmin/templates_c`  
 `chmod 775 /var/www/postfixadmin/templates_c`  
 `chown -R nginx:nginx /var/www/postfixadmin`  
+  
+Install PHP Composer Globally;  
+`cd /var/www/postfixadmin`  
+`php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"`  
+`php composer-setup.php --install-dir=/usr/local/bin --filename=composer`  
+`composer update`  
+`composer update --lock`  
+`rm composer-setup.php`  
+  
   
 Installing libraries  
 `cd /var/www/postfixadmin`  
@@ -134,10 +142,10 @@ Create the postfixadmin database and its administrator.
 Example, the postfixadmin password is "D51mAB49!".  
 `mariadb -u root -p`  
 ```  
-MariaDB [(none)]> create database postfixadmin;  
-MariaDB [(none)]> grant all privileges on postfixadmin.* to 'postfixadmin'@'localhost' identified by 'D51mAB49!';  
-MariaDB [(none)]> flush privileges;  
-MariaDB [(none)]>  exit  
+create database postfixadmin;  
+grant all privileges on postfixadmin.* to 'postfixadmin'@'localhost' identified by 'D51mAB49!';  
+flush privileges;  
+exit  
 ```  
 Check password.  
 `mariadb -u postfixadmin  -p  postfixadmin`  
@@ -160,15 +168,6 @@ $CONF['configured'] = true;
 ```  
 `chown nginx:nginx /var/www/postfixadmin/config.local.php`  
   
- SELinux.  
- ```  
-semanage fcontext -a -t httpd_sys_content_t "/var/www/postfixadmin(/.*)?"  
-semanage fcontext -a -t httpd_sys_rw_content_t "/var/www/postfixadmin/templates_c(/.*)?"  
-restorecon -R /var/www/postfixadmin  
-```  
-```  
-  semanage boolean -m --on httpd_can_network_connect_db  
- ```  
   
 Generate the setup superadmin password.  
 Example:  
@@ -176,7 +175,7 @@ Ip mail server: 192.168.60.41.
 Name server: mail.ol26modk.com.  
 Admin password: 641fqAB4d.  
   
-`https://mail.ol26modk.com/setup.php`  
+`http://mail.ol26modk.com/setup.php`  
 Generate setup_password.  
 Setup password : 641fqAB4d  
 Setup Password : 641fqAB4d  
@@ -208,7 +207,7 @@ $CONF['setup_password'] = '$2y$12$FaaL/8RkWOtz45YPj0Irqebkds2miG1.0YFdipASVQzmgv
   
 #### 4.4.4.2 Certificats.  
 Certificates are already created.  
-See [Dovecot - Create certificates](./03Dovecot) chapter 3.2  
+See [Dovecot - Create certificates](./103Dovecot) chapter 3.2  
 ```  
 /etc/ssl/certs/hermes-ecc.crt  
 /etc/ssl/private/hermes-ecc.key  
@@ -235,7 +234,7 @@ Nginx custom reconfiguration.
 - Configure nginx.conf.  
 Edit nginx.conf  
 Before making a backup of your nginx.conf.  
-` cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf_backup`  
+` cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf_http`  
 Erase nginx.conf.  
 ` > /etc/nginx/nginx.conf`  
 Edit nginx.conf.  
@@ -379,7 +378,7 @@ server {
 Create the link of the postfixadmin.conf file in the sites-enabled folder.  
 `ln -s /etc/nginx/sites-available/postfixadmin.conf /etc/nginx/sites-enabled/postfixadmin.conf`  
   
-`systemctl enable --now nginx`  
+`systemctl restart nginx`  
   
 ###  4.4.5 Url postfixadmin.  
 Reminder:  
@@ -388,12 +387,14 @@ IP : `192.168.60.41`
   
 With a web browser.  
 `https://mail.ol26modk.com/setup.php`  
+  
 Example: superadmin password: `641fqAB4d`  
   
-Login with setup_password  
+Login with setup_password.  
 Setup password: `641fqAB4d`.  
   
 Add Superadmin Account.  
+Setup Password: `641fqAB4d`  
 Administrator: `<your username>@ol26modk.com` and  Password:`Animals26`.  
   
   
@@ -424,6 +425,15 @@ Add the administrator's email address to config.local.php.
 ```  
 $CONF["admin_email"] = "teacher <teacher@ol26modk.com>";  
 ```  
+  
+`systemctl restart nginx`  
+`systemctl restart php-fpm`  
+  
+  
+### 4.4.7 Postfixadmin.  
+`https://mail.ol26modk.com`  
+Login : `teacher@ol26modk.com`  
+Password: `Animals26`  
   
   
   
