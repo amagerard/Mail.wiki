@@ -1,3 +1,4 @@
+
 [HOME](../../TemplateVM/wiki/home)  
 ### Redhat10/Mail  
 |[1- Network](./101Network)|[2- Postfix](./102Postfix)|[3- Dovecot](./103Dovecot)|[4- Postfixadmin](./104Postfixadmin)|[5- PostfixMariaDB](./105PostfixMariaDB)|[6- DovecotMariaDB](./106DovecotMariaDB)|  
@@ -8,11 +9,6 @@
 The mail server is not known to the internet.  
 It is to send emails to the outside.  
   
-__Warnings__ :  
-  
-The Redhat 10 Postfix version offers lmdb by default instead of hash to generate the smarthost_passwd and generic_host  lmdb  files.  
-The problem  it is possible to read the password with the more command from the lmdb files.  
-For now, and based on the forums, I haven't found any solutions.  
   
 ## 7.1 Prerequisites.  
 - Provider which does not impose double identification.  
@@ -25,10 +21,10 @@ For now, and based on the forums, I haven't found any solutions.
 Be careful if a line already exists.  
 ```  
 # auto certificates signed not issued by a certification authority  
-smtpd_tls_cert_file = /etc/ssl/certs/hermes-ecc.crt  
-smtpd_tls_key_file = /etc/ssl/private/hermes-ecc.key  
-smtp_tls_CApath = /etc/ssl/certs  
-smtp tls_CAfile = /etc/ssl/certs/CA-ecc.crt  
+smtpd_tls_cert_file = /etc/pki/tls/certs/hermes-ecc.crt  
+smtpd_tls_key_file = /etc/pki/tls/private/hermes-ecc.key  
+smtp_tls_CApath = /etc/pki/tls/certs  
+smtp tls_CAfile = /etc/pki/tls/certs/CA-ecc.crt  
 ```  
 `vi /etc/postfix/main.cf`  
 To be added at the end of your file.  
@@ -72,7 +68,7 @@ Send an e-mail to an e-mail address from another domain
 known to the Internet.  
   
 If this doesn't work,please check if cyrus-sasl-plain is  installed.  
-
+  
   
   
   
