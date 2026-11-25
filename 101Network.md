@@ -1,6 +1,7 @@
+  
 [HOME](../../TemplateVM/wiki/home)  
 ### Redhat10/Mail  
-|1- Network|[2- Postfix](./102Postfix)|[3- Dovecot](./03Dovecot)|[4- Postfixadmin](./104Postfixadmin)|[5- PostfixMariaDB](./105PostfixMariaDB)|[6- DovecotMariaDB](./106DovecotMariaDB)|  
+|1- Network|[2- Postfix](./102Postfix)|[3- Dovecot](./103Dovecot)|[4- Postfixadmin](./104Postfixadmin)|[5- PostfixMariaDB](./105PostfixMariaDB)|[6- DovecotMariaDB](./106DovecotMariaDB)|  
 |:---|:---|:---|:---|:---|:---|  
 |[7- RelaySmtp](./107RelaySmtp)|[8- Troubleshoot](./108Troubleshooting)| [9- Selinux](./109Selinux)|[10- GnomeShell](./100GnomeShell)|[11- Maintenance](./110Maintenance)||  
   
@@ -12,14 +13,14 @@ You need a dns server. See [dns installation](../../PowerDNS/wiki/101Network).
 This tutorial is with Gnome shell already installed.  
   
 ```  
-September 27, 2025.  
-This is  the RedHat version 10  
-MariaDB-server-12.0.2-1  
-php 8.4.13-1  
-postfixadmin  3.3.15  
-dovecot 2.3.16-14  
-postfix 3.5.25-1  
-nginx 1.26.3-1  
+November 24, 2026.  
+RedHat  10.3  
+MariaDB-server-12.3.4  
+php 8.6  
+postfixadmin  4.0.7  
+dovecot 2.3.21  
+postfix 3.8.5  
+nginx 1.26.3-16  
 ```  
   
 The status of selinux is `permissive`.  
@@ -70,7 +71,7 @@ This file is consulted before Internet access.
 `vi /etc/hosts`  
 ```  
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4  
-192.168.60.41  hermes.ol26modk.com mail.ol26modk.com imap.ol26modk.com smtp.ol26modk.com  hermes mail imap smtp    
+192.168.60.41  hermes.ol26modk.com mail.ol26modk.com imap.ol26modk.com smtp.ol26modk.com  hermes mail imap smtp  
 ```  
 `vi /etc/sysconfig/network`  
 ```  
@@ -145,7 +146,6 @@ To                         Action      From
 993/tcp (IMAP SSL)         ALLOW OUT   Anywhere  
 53 (DNS)                   ALLOW OUT   Anywhere  
 80,443/tcp (WWW Full)      ALLOW OUT   Anywhere  
-25/tcp (SMTP)              ALLOW OUT   Anywhere  
 ```  
 Restart mail server.  
 `reboot` or `init6`  
