@@ -19,7 +19,7 @@ Save only data.
 Restore the postfixadmin database.  
 `mariadb -u root -p postfixadmin < backup_postfixadmin.sql`  
   
-Restore only date.  
+Restore only data.  
 `mariadb -u root -p postfixadmin < backup_postfixadmin_data.sql`  
   
 Change password.  
