@@ -1,3 +1,5 @@
+
+  
 [HOME](../../TemplateVM/wiki/home)  
 ### Redhat10/Mail  
 |[1- Network](./101Network)|[2- Postfix](./102Postfix)|3- Dovecot|[4- Postfixadmin](./104Postfixadmin)|[5- PostfixMariaDB](./105PostfixMariaDB)|[6- DovecotMariaDB](./106DovecotMariaDB)|  
@@ -16,32 +18,41 @@ The ports used are: 143(TLS) , 993 (SSL).
   
 ## 3.2 Create certificates.  
 I need:  
-/etc/ssl/certs/hermes.crt (to be created).  
-/etc/ssl/certs/CA.crt (already exists).  
-/etc/ssl/private/hermes.key (to be created).  
-Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/06Certificates) procedure to create hermes.key and hermes.crt.  
-```  
-openssl ecparam -genkey -name prime256v1 -out /etc/ssl/private/hermes-ecc.key  
-openssl req -new  -days 365 -key /etc/ssl/private/hermes-ecc.key -out /etc/ssl/certs/hermes-ecc.csr  
-openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/hermes-ecc.crt -in /etc/ssl/certs/hermes-ecc.csr  
+/etc/ssl/certs/hermes-ecc.crt (to be created).  
+/etc/ssl/certs/CA-ecc.crt (already exists).  
+/etc/ssl/private/hermes-ecc.key (to be created).  
+Repeat the [TemplateVM/certificate chapter 6.3.1](../../TemplateVM/wiki/106Certificates) procedure to create hermes-ecc.key and hermes-ecc.crt.  
   
-chmod 400 /etc/ssl/private/hermes-ecc.key  
-chmod 400 /etc/ssl/certs/hermes-ecc.crt  
-  
+`openssl ecparam -genkey -name prime256v1 -out /etc/ssl/private/hermes-ecc.key`  
+`openssl req -new  -days 365 -key /etc/ssl/private/hermes-ecc.key -out /etc/ssl/certs/hermes-ecc.csr`  
 ```  
+ountry Name (2 letter code) [XX]:FR  
+State or Province Name (full name) []:France  
+Locality Name (eg, city) [Default City]:Versailles  
+Organization Name (eg, company) [Default Company Ltd]:ol26modk  
+Organizational Unit Name (eg, section) []:office  
+Common Name (eg, your name or your server's hostname) []:hermes.ol26modk.com  
+Email Address []:support@ol26modk.com  
+```  
+  
+`openssl ca -config /etc/ssl/openssl.cnf -out /etc/ssl/certs/hermes-ecc.crt -in /etc/ssl/certs/hermes-ecc.csr`  
+  
+  
+`chmod 400 /etc/ssl/private/hermes-ecc.key`  
+`chmod 400 /etc/ssl/certs/hermes-ecc.crt`  
   
   
 ## 3.3 Postfix configuration for SSL.  
 `vi /etc/postfix/main.cf`  
 ```  
 #smtpd_tls_cert_file = /etc/pki/tls/certs/postfix.pem  
-smtpd_tls_cert_file = /etc/ssl/certs/hermes-ecc.crt  
+smtpd_tls_cert_file = /etc/pki/tls/certs/hermes-ecc.crt  
 #smtpd_tls_key_file = /etc/pki/tls/private/postfix.key  
-smtpd_tls_key_file = /etc/ssl/private/hermes-ecc.key  
+smtpd_tls_key_file = /etc/pki/tls/private/hermes-ecc.key  
 #smtp_tls_CApath = /etc/pki/tls/certs  
-smtp_tls_CApath = /etc/ssl/certs  
+smtp_tls_CApath = /etc/pki/tls/certs  
 #smtp_tls_CAfile = /etc/pki/tls/certs/ca-bundle.crt  
-smtp_tls_CAfile = /etc/ssl/certs/CA-ecc.crt  
+smtp_tls_CAfile = /etc/pki/tls/certs/CA-ecc.crt  
 ```  
 ## 3.4 Enable Postfix submission service.  
 Mail clients will be able to submit emails to the Postfix SMTP server.  
@@ -50,35 +61,49 @@ You must add or modify the lines.
 ```  
 #dnsblog   unix  -       -       n       -       0       dnsblog  
 #tlsproxy  unix  -       -       n       -       0       tlsproxy  
+# Choose one: enable submission for loopback clients only, or for any client.  
+#127.0.0.1:submission inet n -   n       -       -       smtpd  
 submission inet n       -       n       -       -       smtpd  
   -o syslog_name=postfix/submission  
   -o smtpd_tls_security_level=encrypt  
   -o smtpd_tls_wrappermode=no  
   -o smtpd_sasl_auth_enable=yes  
 #  -o smtpd_tls_auth_only=yes  
+#  -o local_header_rewrite_clients=static:all  
 #  -o smtpd_reject_unlisted_recipient=no  
-#  -o smtpd_client_restrictions=$mua_client_restrictions  
-#  -o smtpd_helo_restrictions=$mua_helo_restrictions  
-#  -o smtpd_sender_restrictions=$mua_sender_restrictions  
-#  -o smtpd_recipient_restrictions=  
-   -o smtpd_relay_restrictions=permit_sasl_authenticated,reject  
-   -o smtpd_recipient_restrictions=permit_mynetworks,permit_sasl_authenticated,reject  
-   -o smtpd_sasl_type=dovecot  
-   -o smtpd_sasl_path=private/auth  
+#     Instead of specifying complex smtpd_<xxx>_restrictions here,  
+#     specify "smtpd_<xxx>_restrictions=$mua_<xxx>_restrictions"  
+#     here, and specify mua_<xxx>_restrictions in main.cf (where  
+#     "<xxx>" is "client", "helo", "sender", "relay", or "recipient").  
+#  -o smtpd_client_restrictions=  
+#  -o smtpd_helo_restrictions=  
+#  -o smtpd_sender_restrictions=  
+#  -o smtpd_relay_restrictions=  
+  -o smtpd_recipient_restrictions=permit_sasl_authenticated,reject  
+  -o smtpd_recipient_restrictions=permit_mynetworks,permit_sasl_authenticated,reject  
+  -o smtpd_sasl_type=dovecot  
+  -o smtpd_sasl_path=private/auth  
 #  -o milter_macro_daemon_name=ORIGINATING  
+# Choose one: enable submissions for loopback clients only, or for any client.  
+#127.0.0.1:submissions inet n  -       n       -       -       smtpd  
 submissions     inet  n       -       n       -       -       smtpd  
   -o syslog_name=postfix/submissions  
   -o smtpd_tls_wrappermode=yes  
   -o smtpd_sasl_auth_enable=yes  
+#  -o local_header_rewrite_clients=static:all  
 #  -o smtpd_reject_unlisted_recipient=no  
-#  -o smtpd_client_restrictions=$mua_client_restrictions  
-#  -o smtpd_helo_restrictions=$mua_helo_restrictions  
-#  -o smtpd_sender_restrictions=$mua_sender_restrictions  
-#  -o smtpd_recipient_restrictions=  
-   -o smtpd_relay_restrictions=permit_sasl_authenticated,reject  
-   -o smtpd_recipient_restrictions=permit_mynetworks,permit_sasl_authenticated,reject  
-   -o smtpd_sasl_type=dovecot  
-   -o smtpd_sasl_path=private/auth  
+#     Instead of specifying complex smtpd_<xxx>_restrictions here,  
+#     specify "smtpd_<xxx>_restrictions=$mua_<xxx>_restrictions"  
+#     here, and specify mua_<xxx>_restrictions in main.cf (where  
+#     "<xxx>" is "client", "helo", "sender", "relay", or "recipient").  
+#  -o smtpd_client_restrictions=  
+#  -o smtpd_helo_restrictions=  
+#  -o smtpd_sender_restrictions=  
+#  -o smtpd_relay_restrictions=  
+  -o smtpd_recipient_restrictions=permit_sasl_authenticated,reject  
+  -o smtpd_recipient_restrictions=permit_mynetworks,permit_sasl_authenticated,reject  
+  -o smtpd_sasl_type=dovecot  
+  -o smtpd_sasl_path=private/auth  
 #  -o milter_macro_daemon_name=ORIGINATING  
 #  
 #  Do not modify the following lines until the end  
@@ -238,7 +263,7 @@ Restart postfix and dovecot.
   
 ## 3.5.4 Test emails with Geary.  
 This test requires the installation of GnomeShell.  
-See [GnomeShell](../../TemplateVM/wiki/10GnomeShell).  
+See [GnomeShell](../../TemplateVM/wiki/109GnomeShell).  
   
 Install Geary with dnf or apt.  
 Geary is available with Flatpack or Flathub.  
