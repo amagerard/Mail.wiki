@@ -320,7 +320,7 @@ server {
          # redirect to https  
          return 301 https://$host$request_uri;  
          }  
-## Settings for a TLS enabled server.  
+# Settings for a TLS enabled server.  
   
 server {  
          listen       443 ssl;  
