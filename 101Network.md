@@ -80,7 +80,7 @@ This file is consulted before Internet access.
  networking=yes  
  HOSTNAME=hermes.ol26modk.com  
 ```  
-Change Network.  
+Modify the network.  
 Example:  
 IP: 192.168.60.41/24  
 Gateway: 192.168.60.254  
