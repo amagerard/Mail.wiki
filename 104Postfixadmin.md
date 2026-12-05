@@ -342,7 +342,7 @@ server {
          ssl_prefer_server_ciphers off;  
   
          include /etc/nginx/default.d/*.conf;  
-#  
+  
 # Be careful,only the subnets below are allowed.  
 # restrictions access  postfixadmin  
   
@@ -355,7 +355,7 @@ server {
          deny all;  
          }  
   
-### Connecting NGINX to PHP FPM  
+# Connecting NGINX to PHP FPM  
          location ~ ^/(.+\.php)$ {  
          try_files $uri =404;  
          fastcgi_pass unix:/run/php-fpm/www.sock;  
