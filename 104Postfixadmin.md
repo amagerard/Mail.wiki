@@ -230,6 +230,8 @@ Nginx custom reconfiguration.
 `mkdir /etc/nginx/sites-available`  
 - Folder of sites taken into account by nginx.  
 `mkdir /etc/nginx/sites-enabled`  
+- Folder postfixadmin logs.   
+`mkdir /var/log/nginx/postfixadmin`  
   
 - Configure nginx.conf.  
 Edit nginx.conf  
@@ -312,67 +314,80 @@ Edit postfixadmin.conf.
  Be careful,only the subnets `127.0.0.1  , 192.168.20.0/24 and 192.168.80.0/24` are allowed.  
 ```  
 server {  
-        listen       80;  
-#        listen       [::]:80;  
-        server_name  _;  
+         listen       80;  
+         server_name  hermes.ol26modk.com;  
   
          # redirect to https  
          return 301 https://$host$request_uri;  
-        }  
+         }  
 ## Settings for a TLS enabled server.  
-#  
+  
 server {  
          listen       443 ssl;  
          http2 on;  
-#        listen       [::]:443 ssl;  
-         server_name  _;  
+         server_name  hermes.ol26modk.com;  
          root         /var/www/postfixadmin/public;  
+  
+         access_log /var/log/nginx/postfixadmin/access.log;  
+         error_log  /var/log/nginx/postfixadmin/error.log;  
+  
          index  index.php index.html;  
-#  
+  
          ssl_certificate "/etc/ssl/certs/hermes-ecc.crt";  
          ssl_certificate_key "/etc/ssl/private/hermes-ecc.key";  
+         ssl_protocols     TLSv1.3;  
          ssl_session_cache shared:SSL:1m;  
          ssl_session_timeout  10m;  
          ssl_ciphers PROFILE=SYSTEM;  
-         ssl_prefer_server_ciphers on;  
-#        # Load configuration files for the default server block.  
+         ssl_prefer_server_ciphers off;  
+  
          include /etc/nginx/default.d/*.conf;  
 #  
 # Be careful,only the subnets below are allowed.  
 # restrictions access  postfixadmin  
-        location / {  
-        try_files $uri $uri/ /index.php;  
-        allow 127.0.0.1;  
-        allow 192.168.20.0/24;  
-        allow 192.168.80.0/24;  
-        allow 192.168.60.41; # IP mail server  
-        deny all;  
-        }  
+  
+         location / {  
+         try_files $uri $uri/ /index.php;  
+         allow 127.0.0.1;  
+         allow 192.168.20.0/24;  
+         allow 192.168.80.0/24;  
+         allow 192.168.60.41; # IP mail server  
+         deny all;  
+         }  
   
 ### Connecting NGINX to PHP FPM  
-               location ~ ^/(.+\.php)$ {  
-               try_files $uri =404;  
-               fastcgi_pass unix:/run/php-fpm/www.sock;    
-               fastcgi_index index.php;     
-               fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;     
-               include /etc/nginx/fastcgi_params;  
-                }  
+         location ~ ^/(.+\.php)$ {  
+         try_files $uri =404;  
+         fastcgi_pass unix:/run/php-fpm/www.sock;  
+         fastcgi_index index.php;  
+         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;  
+         include /etc/nginx/fastcgi_params;  
+         }  
   
-   # block access to files starting with.  
-             location ~ /\. {  
-             deny all; access_log off;  
-             log_not_found off;  
-              }  
+# Block wget user agent  
+         if ($http_user_agent ~* (wget|curl) ) {  
+         return 403;  
+         }  
   
-        error_page 404 /404.html;  
-        location = /40x.html {  
-        }  
-#  
-        error_page 500 502 503 504 /50x.html;  
-        location = /50x.html {  
-        }  
+# block access to files starting with.  
+         if ($request_uri ~* "\.\.") {  
+         return 403;  
+         }  
   
-        charset utf8;  
+         location ~ /\. {  
+         deny all; access_log off;  
+         log_not_found off;  
+         }  
+  
+         error_page 404 /404.html;  
+         location = /40x.html {  
+         }  
+  
+         error_page 500 502 503 504 /50x.html;  
+         location = /50x.html {  
+         }  
+  
+         charset utf8;  
  }  
 ```  
 Create the link of the postfixadmin.conf file in the sites-enabled folder.  
